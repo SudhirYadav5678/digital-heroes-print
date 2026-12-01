@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment variables (critical: never commit these)
+.env
+.env.local
+.env*.local
+
+# Next.js / Frontend build outputs
+.next/
+out/
+build/
+
+# Backend build outputs
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
