@@ -5,6 +5,7 @@ import { prisma } from "./config/prisma";
 import { corsMiddleware } from "./middleware/cors.middleware";
 import { errorHandler } from "./middleware/error.middleware";
 import { usersRouter } from "./users/users.routes";
+import { catalogRouter } from "./catalog/catalog.routes";
 
 export function createApp() {
     const app = express();
@@ -40,6 +41,7 @@ export function createApp() {
     // API routes
     app.use("/api/v1/auth", authRouter);
     app.use("/api/v1/admin", usersRouter);
+    app.use("/api/v1/catalog", catalogRouter);
 
 
     app.use(errorHandler);
