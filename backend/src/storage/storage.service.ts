@@ -15,6 +15,8 @@ const legacySupabase =
       auth: { persistSession: false, autoRefreshToken: false },
     })
     : null;
+
+// validate a storage key, ensuring it is a valid path and does not contain any directory traversal sequences
 function validKey(value: string) {
   const normalized = value.replace(/\\/g, "/");
   if (
