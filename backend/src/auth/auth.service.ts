@@ -3,6 +3,17 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error.middleware";
+import { sendEmailOtp } from "./email.service";
+import {
+    generateOtp,
+    hashOtp,
+    OTP_EXPIRY_MS,
+    OTP_MAX_ATTEMPTS,
+    OTP_MAX_SENDS_PER_WINDOW,
+    OTP_RESEND_INTERVAL_MS,
+    OTP_SEND_WINDOW_MS,
+    verifyOtpHash,
+} from "./otp.utils";
 import {
     getRolePermissions,
     toSafeUser,
@@ -12,6 +23,15 @@ import {
     type UpdateProfileInput,
     type UserRole,
 } from "./auth.types";
+
+type OtpPurpose = "REGISTER" | "LOGIN";
+
+interface RegisterOtpPayload {
+    passwordHash: string;
+    fullName: string;
+    company: string | null;
+    phone: string | null;
+}
 
 export function signAuthToken(payload: AuthTokenPayload): string {
     return jwt.sign(payload, env.JWT_SECRET, {
@@ -28,6 +48,104 @@ export function verifyAuthToken(token: string): AuthTokenPayload | null {
     } catch {
         return null;
     }
+}
+
+function createAuthResult(user: Parameters<typeof toSafeUser>[0]) {
+    const role = user.role as UserRole;
+    const token = signAuthToken({
+        sub: user.id,
+        email: user.email,
+        role,
+        fullName: user.fullName,
+    });
+
+    return {
+        user: toSafeUser(user),
+        token,
+        permissions: getRolePermissions(role),
+    };
+}
+
+async function issueEmailOtp(input: {
+    email: string;
+    purpose: OtpPurpose;
+    userId?: string | null;
+    registrationData?: string | null;
+}) {
+    const now = new Date();
+    const previous = await prisma.emailOtp.findUnique({
+        where: {
+            email_purpose: {
+                email: input.email,
+                purpose: input.purpose,
+            },
+        },
+    });
+
+    if (previous) {
+        if (now.getTime() - previous.sentAt.getTime() < OTP_RESEND_INTERVAL_MS) {
+            throw new AppError("Please wait before requesting another code.", 429);
+        }
+
+        const withinSendWindow =
+            now.getTime() - previous.windowStartedAt.getTime() < OTP_SEND_WINDOW_MS;
+        if (withinSendWindow && previous.sendCount >= OTP_MAX_SENDS_PER_WINDOW) {
+            throw new AppError(
+                "Too many verification codes requested. Try again later.",
+                429
+            );
+        }
+    }
+
+    const otp = generateOtp();
+    const codeHash = hashOtp(otp);
+    const withinSendWindow =
+        previous &&
+        now.getTime() - previous.windowStartedAt.getTime() < OTP_SEND_WINDOW_MS;
+    const windowStartedAt = withinSendWindow
+        ? previous.windowStartedAt
+        : now;
+    const challenge = await prisma.emailOtp.upsert({
+        where: {
+            email_purpose: {
+                email: input.email,
+                purpose: input.purpose,
+            },
+        },
+        create: {
+            email: input.email,
+            purpose: input.purpose,
+            codeHash,
+            userId: input.userId || null,
+            registrationData: input.registrationData || null,
+            attempts: 0,
+            expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+            sentAt: now,
+            windowStartedAt: now,
+            sendCount: 1,
+        },
+        update: {
+            codeHash,
+            userId: input.userId || null,
+            registrationData: input.registrationData || null,
+            attempts: 0,
+            expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+            sentAt: now,
+            windowStartedAt,
+            sendCount: withinSendWindow ? (previous?.sendCount || 0) + 1 : 1,
+        },
+    });
+
+    try {
+        await sendEmailOtp(input.email, otp);
+    } catch (error) {
+        await prisma.emailOtp.deleteMany({
+            where: { id: challenge.id, codeHash },
+        });
+        throw error;
+    }
+
+    return { expiresInSeconds: OTP_EXPIRY_MS / 1000 };
 }
 
 export async function registerCustomer(input: RegisterInput) {
@@ -52,13 +170,88 @@ export async function registerCustomer(input: RegisterInput) {
     }
 
     const passwordHash = await bcrypt.hash(input.password, 10);
+    return issueEmailOtp({
+        email,
+        purpose: "REGISTER",
+        registrationData: JSON.stringify({
+            passwordHash,
+            fullName,
+            company,
+            phone,
+        } satisfies RegisterOtpPayload),
+    });
+}
+
+async function findValidOtp(email: string, purpose: OtpPurpose, otp: string) {
+    if (!/^\d{6}$/.test(otp)) {
+        throw new AppError("Enter the 6-digit verification code.", 400);
+    }
+
+    const challenge = await prisma.emailOtp.findUnique({
+        where: { email_purpose: { email, purpose } },
+    });
+    if (!challenge) {
+        throw new AppError("Invalid or expired verification code.", 400);
+    }
+    if (challenge.expiresAt.getTime() <= Date.now()) {
+        await prisma.emailOtp.deleteMany({
+            where: { id: challenge.id, codeHash: challenge.codeHash },
+        });
+        throw new AppError("Verification code expired. Request a new code.", 400);
+    }
+    if (challenge.attempts >= OTP_MAX_ATTEMPTS) {
+        await prisma.emailOtp.deleteMany({
+            where: { id: challenge.id, codeHash: challenge.codeHash },
+        });
+        throw new AppError("Too many incorrect codes. Request a new code.", 429);
+    }
+    if (!verifyOtpHash(otp, challenge.codeHash)) {
+        await prisma.emailOtp.updateMany({
+            where: {
+                id: challenge.id,
+                codeHash: challenge.codeHash,
+                attempts: { lt: OTP_MAX_ATTEMPTS },
+            },
+            data: { attempts: { increment: 1 } },
+        });
+        throw new AppError("Invalid or expired verification code.", 400);
+    }
+
+    return challenge;
+}
+
+export async function verifyRegistrationOtp(emailInput: string, otp: string) {
+    const email = emailInput.trim().toLowerCase();
+    const challenge = await findValidOtp(email, "REGISTER", otp);
+    let registration: RegisterOtpPayload;
+    try {
+        registration = JSON.parse(challenge.registrationData || "");
+    } catch {
+        throw new AppError("Registration verification has expired. Start again.", 400);
+    }
 
     const user = await prisma.$transaction(async (tx) => {
+        const consumed = await tx.emailOtp.deleteMany({
+            where: {
+                id: challenge.id,
+                codeHash: challenge.codeHash,
+                expiresAt: { gt: new Date() },
+                attempts: { lt: OTP_MAX_ATTEMPTS },
+            },
+        });
+        if (consumed.count !== 1) {
+            throw new AppError("Invalid or expired verification code.", 400);
+        }
+
+        if (await tx.user.findUnique({ where: { email } })) {
+            throw new AppError("An account with this email already exists.", 409);
+        }
+
         let organizationId: string | null = null;
-        if (company) {
+        if (registration.company) {
             const org = await tx.organization.create({
                 data: {
-                    name: company,
+                    name: registration.company,
                     billingEmail: email,
                 },
             });
@@ -68,11 +261,11 @@ export async function registerCustomer(input: RegisterInput) {
         const created = await tx.user.create({
             data: {
                 email,
-                passwordHash,
-                fullName,
+                passwordHash: registration.passwordHash,
+                fullName: registration.fullName,
                 role: "CUSTOMER",
-                company,
-                phone,
+                company: registration.company,
+                phone: registration.phone,
                 organizationId,
                 lastLoginAt: new Date(),
             },
@@ -83,25 +276,13 @@ export async function registerCustomer(input: RegisterInput) {
                 userId: created.id,
                 email: created.email,
                 eventType: "REGISTER",
-                detail: `Customer registered${company ? ` (${company})` : ""}`,
+                detail: `Customer registered${registration.company ? ` (${registration.company})` : ""}`,
             },
         });
-
         return created;
     });
 
-    const token = signAuthToken({
-        sub: user.id,
-        email: user.email,
-        role: user.role as UserRole,
-        fullName: user.fullName,
-    });
-
-    return {
-        user: toSafeUser(user),
-        token,
-        permissions: getRolePermissions(user.role as UserRole),
-    };
+    return createAuthResult(user);
 }
 
 export async function loginUser(input: LoginInput) {
@@ -137,32 +318,99 @@ export async function loginUser(input: LoginInput) {
         throw new AppError("Invalid email or password.", 401);
     }
 
-    const updated = await prisma.user.update({
-        where: { id: user.id },
-        data: { lastLoginAt: new Date() },
+    return issueEmailOtp({
+        email,
+        purpose: "LOGIN",
+        userId: user.id,
+    });
+}
+
+export async function verifyLoginOtp(emailInput: string, otp: string) {
+    const email = emailInput.trim().toLowerCase();
+    const challenge = await findValidOtp(email, "LOGIN", otp);
+    const userId = challenge.userId;
+    if (!userId) {
+        throw new AppError("Invalid or expired verification code.", 400);
+    }
+
+    const updated = await prisma.$transaction(async (tx) => {
+        const currentUser = await tx.user.findUnique({ where: { id: userId } });
+        if (!currentUser || currentUser.email !== email || !currentUser.isActive) {
+            throw new AppError("Invalid or expired verification code.", 400);
+        }
+
+        const consumed = await tx.emailOtp.deleteMany({
+            where: {
+                id: challenge.id,
+                codeHash: challenge.codeHash,
+                expiresAt: { gt: new Date() },
+                attempts: { lt: OTP_MAX_ATTEMPTS },
+            },
+        });
+        if (consumed.count !== 1) {
+            throw new AppError("Invalid or expired verification code.", 400);
+        }
+
+        const signedIn = await tx.user.update({
+            where: { id: currentUser.id },
+            data: { lastLoginAt: new Date() },
+        });
+        await tx.authEvent.create({
+            data: {
+                userId: signedIn.id,
+                email: signedIn.email,
+                eventType: "LOGIN_SUCCESS",
+                detail: `Signed in as ${signedIn.role}`,
+            },
+        });
+        return signedIn;
     });
 
-    await prisma.authEvent.create({
-        data: {
-            userId: updated.id,
-            email: updated.email,
-            eventType: "LOGIN_SUCCESS",
-            detail: `Signed in as ${updated.role}`,
-        },
-    });
+    return createAuthResult(updated);
+}
 
-    const token = signAuthToken({
-        sub: updated.id,
-        email: updated.email,
-        role: updated.role as UserRole,
-        fullName: updated.fullName,
-    });
+export async function resendEmailOtp(
+    emailInput: string,
+    purposeInput: string
+) {
+    const email = emailInput.trim().toLowerCase();
+    const purpose = purposeInput.toUpperCase();
+    if (purpose !== "REGISTER" && purpose !== "LOGIN") {
+        throw new AppError("Choose a valid verification flow.", 400);
+    }
 
-    return {
-        user: toSafeUser(updated),
-        token,
-        permissions: getRolePermissions(updated.role as UserRole),
-    };
+    const challenge = await prisma.emailOtp.findUnique({
+        where: { email_purpose: { email, purpose } },
+    });
+    if (!challenge) {
+        return { expiresInSeconds: OTP_EXPIRY_MS / 1000 };
+    }
+
+    if (purpose === "REGISTER") {
+        if (await prisma.user.findUnique({ where: { email } })) {
+            return { expiresInSeconds: OTP_EXPIRY_MS / 1000 };
+        }
+        return issueEmailOtp({
+            email,
+            purpose,
+            registrationData: challenge.registrationData,
+        });
+    }
+
+    if (!challenge.userId) {
+        return { expiresInSeconds: OTP_EXPIRY_MS / 1000 };
+    }
+    const user = await prisma.user.findUnique({
+        where: { id: challenge.userId },
+    });
+    if (!user || !user.isActive) {
+        return { expiresInSeconds: OTP_EXPIRY_MS / 1000 };
+    }
+    return issueEmailOtp({
+        email,
+        purpose,
+        userId: challenge.userId,
+    });
 }
 
 export async function updateUserProfile(

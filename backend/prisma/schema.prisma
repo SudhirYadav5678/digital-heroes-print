@@ -8,6 +8,7 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+// Scalability: Corporate / multi-account ordering
 model Organization {
   id            String   @id @default(cuid())
   name          String
@@ -16,8 +17,10 @@ model Organization {
   xeroContactId String?
   createdAt     DateTime @default(now())
   users         User[]
+  orders        Order[]
 }
 
+// User Roles: CUSTOMER | ADMIN (Public Visitor is unauthenticated)
 model User {
   id             String        @id @default(cuid())
   email          String        @unique
@@ -33,11 +36,14 @@ model User {
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   authEvents     AuthEvent[]
+  savedDesigns   SavedDesign[]
+  orders         Order[]
 
   @@index([email])
   @@index([role])
 }
 
+// Auth & security audit log 
 model AuthEvent {
   id        String   @id @default(cuid())
   userId    String?
@@ -46,4 +52,196 @@ model AuthEvent {
   eventType String
   detail    String?
   createdAt DateTime @default(now())
+}
+
+model EmailOtp {
+  id               String   @id @default(cuid())
+  email            String
+  purpose          String
+  codeHash         String
+  userId           String?
+  registrationData String?
+  attempts         Int      @default(0)
+  expiresAt        DateTime
+  sentAt           DateTime @default(now())
+  windowStartedAt  DateTime @default(now())
+  sendCount        Int      @default(1)
+  createdAt        DateTime @default(now())
+
+  @@unique([email, purpose])
+  @@index([expiresAt])
+}
+
+// Six Print Divisions
+model Division {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  tagline      String
+  description  String
+  accentColor  String        @default("#1F5E4B")
+  bleedMm      Float         @default(3.0)
+  dpi          Int           @default(300)
+  sortOrder    Int           @default(0)
+  isActive     Boolean       @default(true)
+  products     Product[]
+  templates    Template[]
+  galleryItems GalleryItem[]
+}
+
+// Parameter-Driven Products (dynamic sizing — zero SKU-per-size bloat)
+model Product {
+  id                   String        @id @default(cuid())
+  divisionId           String
+  division             Division      @relation(fields: [divisionId], references: [id], onDelete: Cascade)
+  slug                 String        @unique
+  name                 String
+  description          String
+  baseSetupFee         Float         @default(12.0)
+  ratePerSqCm          Float         @default(0.015)
+  minWidthMm           Int           @default(20)
+  maxWidthMm           Int           @default(1200)
+  minHeightMm          Int           @default(20)
+  maxHeightMm          Int           @default(900)
+  defaultWidthMm       Int           @default(100)
+  defaultHeightMm      Int           @default(100)
+  bleedMm              Float         @default(3.0)
+  safeMarginMm         Float         @default(5.0)
+  dpi                  Int           @default(300)
+  supportsVariableData Boolean       @default(false)
+  supportsUpload       Boolean       @default(true)
+  materialsJson        String        @default("[]")
+  finishesJson         String        @default("[]")
+  volumeTiersJson      String        @default("[]")
+  sizePresetsJson      String        @default("[]")
+  xeroAccountCode      String        @default("200")
+  isActive             Boolean       @default(true)
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  templates            Template[]
+  savedDesigns         SavedDesign[]
+  orders               Order[]
+}
+
+// Templates with per-placeholder fitting rules & CSV mapping
+model Template {
+  id                 String        @id @default(cuid())
+  productId          String
+  product            Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  divisionId         String
+  division           Division      @relation(fields: [divisionId], references: [id], onDelete: Cascade)
+  name               String
+  description        String
+  defaultOrientation String        @default("landscape")
+  backgroundColor    String        @default("#FFFFFF")
+  elementsJson       String        @default("[]")
+  createdAt          DateTime      @default(now())
+  savedDesigns       SavedDesign[]
+}
+
+// Live Work Gallery organized by product family
+model GalleryItem {
+  id               String   @id @default(cuid())
+  divisionId       String
+  division         Division @relation(fields: [divisionId], references: [id], onDelete: Cascade)
+  divisionSlug     String
+  title            String
+  clientName       String
+  specsSummary     String
+  materialUsed     String
+  quantityProduced Int
+  accentHex        String   @default("#1F5E4B")
+  featured         Boolean  @default(true)
+}
+
+// Saved Designs & Fit Score for 1-click reorder
+model SavedDesign {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId         String
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  templateId        String?
+  template          Template? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  name              String
+  configurationJson String
+  designStateJson   String
+  fitScore          Int       @default(100)
+  fitWarningsJson   String    @default("[]")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+// Transactional Orders + Xero Payload + Pipeline
+model Order {
+  id                   String              @id @default(cuid())
+  orderNumber          String              @unique
+  userId               String
+  user                 User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  customerEmail        String
+  customerName         String
+  organizationId       String?
+  organization         Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  productId            String
+  product              Product             @relation(fields: [productId], references: [id], onDelete: Restrict)
+  divisionSlug         String
+  productName          String
+  status               String              @default("ORDER") // QUOTE | ORDER | ARTWORK | PROOF | PRODUCTION | COMPLETED
+  paymentStatus        String              @default("UNPAID") // UNPAID | PAID | REFUNDED
+  paymentIntentId      String?
+  paymentMethod        String?
+  configurationJson    String
+  designStateJson      String
+  pricingBreakdownJson String
+  xeroPayloadJson      String
+  outputDirectory      String              // OrderID_ProductType_Date_Output
+  printFilesJson       String              @default("[]")
+  readyForProduction   Boolean             @default(false) // Approval gate lock
+  activeProofVersion   Int                 @default(1)
+  approvedProofVersion Int?
+  shippingAddressJson  String              @default("{}")
+  notes                String?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  proofVersions        ProofVersion[]
+  emailNotifications   EmailNotification[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([divisionSlug])
+  @@index([createdAt])
+}
+
+// Versioned Proofs (v1, v2...) & Approval Audit Logs
+model ProofVersion {
+  id                String    @id @default(cuid())
+  orderId           String
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  version           Int
+  status            String    @default("PENDING") // PENDING | CHANGES_REQUESTED | APPROVED
+  previewSvg        String
+  changeRequestNote String?
+  createdBy         String
+  reviewedBy        String?
+  reviewedByEmail   String?
+  reviewedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@unique([orderId, version])
+  @@index([orderId])
+}
+
+// Email Notifications Outbox
+model EmailNotification {
+  id             String   @id @default(cuid())
+  recipientEmail String
+  subject        String
+  body           String
+  eventType      String
+  orderId        String?
+  order          Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  deliveryStatus String   @default("LOGGED") // LOGGED | SENT | FAILED
+  createdAt      DateTime @default(now())
 }
