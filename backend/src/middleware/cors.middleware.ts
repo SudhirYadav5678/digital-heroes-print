@@ -1,27 +1,28 @@
-import type { NextFunction, Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 import { env } from "../config/env";
-
 export function corsMiddleware(
-    req: Request,
-    res: Response,
-    next: NextFunction
+  req: Request,
+  res: Response,
+  next: NextFunction,
 ) {
-    const origin = req.headers.origin;
-    if (origin && (env.CORS_ORIGIN === "*" || origin === env.CORS_ORIGIN)) {
-        res.setHeader("Access-Control-Allow-Origin", origin);
-    }
+  const origin = req.headers.origin;
+  const allowed = env.CORS_ORIGIN.split(",").map((x) => x.trim());
+  if (origin && allowed.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Credentials", "true");
-    res.setHeader(
-        "Access-Control-Allow-Methods",
-        "GET,POST,PATCH,PUT,DELETE,OPTIONS"
-    );
-    res.setHeader(
-        "Access-Control-Allow-Headers",
-        "Content-Type, Authorization"
-    );
-
-    if (req.method === "OPTIONS") {
-        return res.sendStatus(204);
-    }
-    return next();
+  }
+  if (
+    origin &&
+    !allowed.includes(origin) &&
+    !["GET", "HEAD", "OPTIONS"].includes(req.method)
+  )
+    return res.status(403).json({ error: "Request origin is not allowed." });
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET,POST,PATCH,DELETE,OPTIONS",
+  );
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
 }
