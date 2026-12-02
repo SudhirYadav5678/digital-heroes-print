@@ -35,6 +35,8 @@ let db: any,
 const originalFetch = globalThis.fetch;
 const assets = new Map<string, { bytes: Buffer; options: any }>();
 const uploads: any[] = [];
+
+// Helper function to make HTTP requests to the test server
 async function request(route: string, options: any = {}) {
   const response = await originalFetch(base + "/api/v1" + route, {
     method: options.method || "GET",
@@ -53,6 +55,8 @@ async function request(route: string, options: any = {}) {
   }
   return { status: response.status, data, bytes, headers: response.headers };
 }
+
+// Helper function to log in a user and retrieve the session cookie
 async function login(email: string) {
   const start = await request("/auth/login", {
     method: "POST",
@@ -475,9 +479,9 @@ test("Cloudinary-backed image/CSV workflow preserves ownership and print-file ga
       const png = files.find((file: any) => file.name.endsWith(".png"));
       const downloaded = await request(
         "/admin/orders/" +
-          order.id +
-          "/files?name=" +
-          encodeURIComponent(png.name),
+        order.id +
+        "/files?name=" +
+        encodeURIComponent(png.name),
         { cookie: admin },
       );
       assert.equal(downloaded.status, 200);

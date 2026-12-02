@@ -2,6 +2,8 @@ process.env.STORAGE_DRIVER = "local";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 process.env.JWT_SECRET = "domain-test-secret-at-least-32-characters";
+
+
 const { calculatePrice } = await import("../src/pricing/pricing.service");
 const { normalizeDesign, parseVariableCsv, validateFitting, fitText } =
   await import("../src/designer/design.utils");

@@ -6,6 +6,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import bcrypt from "bcryptjs";
 import { PDFDocument, StandardFonts } from "pdf-lib";
+
+// Integration tests for the full API workflow, including authentication, order creation, proofing, payment, and production. These tests use a temporary SQLite database and local storage to avoid side effects on real data.
 const folder = path.resolve("data", "test-" + Date.now()),
   dbPath = path.join(folder, "test.db");
 process.env.NODE_ENV = "test";
@@ -25,6 +27,8 @@ let db: any,
   order: any,
   config: any,
   design: any;
+
+// Helper function to make HTTP requests to the API with optional cookies and JSON bodies. It returns the response status, parsed JSON data, raw bytes, and headers.
 async function request(url: string, options: any = {}) {
   const response = await fetch(base + "/api/v1" + url, {
     method: options.method || "GET",
@@ -44,6 +48,8 @@ async function request(url: string, options: any = {}) {
   }
   return { status: response.status, data, bytes, headers: response.headers };
 }
+
+// Helper function to log in a user and retrieve the session cookie. It first requests a demo OTP, then verifies it to obtain the cookie.
 async function login(email: string, password: string) {
   const challenge = await request("/auth/login", {
     method: "POST",
@@ -391,9 +397,9 @@ test("full customer-to-production workflow and isolation", async (t) => {
       const first = files.data.files.find((f: any) => f.name.endsWith(".pdf")),
         pdf = await request(
           "/admin/orders/" +
-            order.id +
-            "/files?name=" +
-            encodeURIComponent(first.name),
+          order.id +
+          "/files?name=" +
+          encodeURIComponent(first.name),
           { cookie: adminCookie },
         );
       assert.equal(pdf.status, 200);
@@ -403,13 +409,13 @@ test("full customer-to-production workflow and isolation", async (t) => {
         Math.abs(parsed.getPage(0).getWidth() - (106 * 72) / 25.4) < 0.01,
       );
       const pngFile = files.data.files.find((f: any) =>
-          f.name.endsWith(".png"),
-        ),
+        f.name.endsWith(".png"),
+      ),
         png = await request(
           "/admin/orders/" +
-            order.id +
-            "/files?name=" +
-            encodeURIComponent(pngFile.name),
+          order.id +
+          "/files?name=" +
+          encodeURIComponent(pngFile.name),
           { cookie: adminCookie },
         );
       assert.ok(png.bytes.includes(Buffer.from("pHYs")));
@@ -607,10 +613,10 @@ test("full customer-to-production workflow and isolation", async (t) => {
     "a new revision relocks previously generated files and clears approval",
     async () => {
       const created = await request("/orders", {
-          method: "POST",
-          cookie: customerCookie,
-          body: { productId: product.id, configuration: config, design },
-        }),
+        method: "POST",
+        cookie: customerCookie,
+        body: { productId: product.id, configuration: config, design },
+      }),
         id = created.data.order.id;
       await request("/orders/" + id + "/demo-pay", {
         method: "POST",
@@ -695,7 +701,7 @@ test("full customer-to-production workflow and isolation", async (t) => {
     "finished artwork prints with extended bleed while preserving the approved trim",
     async () => {
       const art =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700"><rect width="1000" height="700" fill="#e85b49"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700"><rect width="1000" height="700" fill="#e85b49"/></svg>',
         uploaded = await request("/uploads", {
           method: "POST",
           cookie: customerCookie,
@@ -738,8 +744,8 @@ test("full customer-to-production workflow and isolation", async (t) => {
       });
       assert.equal(generated.status, 200, JSON.stringify(generated.data));
       const pngName = generated.data.files.find((f: any) =>
-          f.name.endsWith(".png"),
-        ).name,
+        f.name.endsWith(".png"),
+      ).name,
         png = await request(
           "/admin/orders/" + id + "/files?name=" + encodeURIComponent(pngName),
           { cookie: adminCookie },
