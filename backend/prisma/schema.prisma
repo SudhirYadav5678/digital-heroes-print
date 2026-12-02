@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Organization {
+  id            String   @id @default(cuid())
+  name          String
+  billingEmail  String
+  vatNumber     String?
+  xeroContactId String?
+  createdAt     DateTime @default(now())
+  users         User[]
+}
+
+model User {
+  id             String        @id @default(cuid())
+  email          String        @unique
+  passwordHash   String
+  fullName       String
+  role           String        @default("CUSTOMER") // "CUSTOMER" | "ADMIN"
+  company        String?
+  phone          String?
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  isActive       Boolean       @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  authEvents     AuthEvent[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model AuthEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email     String
+  eventType String
+  detail    String?
+  createdAt DateTime @default(now())
+}
