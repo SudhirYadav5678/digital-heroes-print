@@ -2,6 +2,10 @@ import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error.middleware";
 import { normalizeDesign } from "../designer/design.utils";
 import type { CreateTemplateInput } from "./templates.types";
+
+
+// create a new template for a product 
+// this function checks that the product exists, validates the input, normalizes the design, and creates a new template in the database
 export async function createTemplate(input: CreateTemplateInput) {
   const product = await prisma.product.findUnique({
     where: { id: String(input.productId) },
@@ -35,6 +39,8 @@ export async function createTemplate(input: CreateTemplateInput) {
     },
   });
 }
+
+// delete a template by its ID
 export async function deleteTemplate(id: string) {
   await prisma.template.delete({ where: { id } });
 }

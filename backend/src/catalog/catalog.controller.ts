@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import * as catalogService from "./catalog.service";
 
+
+//getcatalogs 
 export async function getCatalog(
   req: Request,
   res: Response,

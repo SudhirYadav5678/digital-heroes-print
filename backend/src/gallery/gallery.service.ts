@@ -3,6 +3,9 @@ import { AppError } from "../middleware/error.middleware";
 import type { SafeUser } from "../auth/auth.types";
 import { readStoredUpload } from "../storage/storage.service";
 import type { CreateGalleryInput } from "./gallery.types";
+
+
+// get a gallery image by its ID, ensuring it exists and is a PNG image
 export async function getGalleryImage(id: string) {
   const item = await prisma.galleryItem.findUnique({ where: { id } });
   if (!item?.imageUploadId) throw new AppError("Image not found.", 404);
@@ -12,6 +15,8 @@ export async function getGalleryImage(id: string) {
   if (upload.mime !== "image/png") throw new AppError("Image not found.", 404);
   return readStoredUpload(upload);
 }
+
+// create a new gallery item for a division, ensuring the division exists and the input is valid
 export async function createGalleryItem(
   user: SafeUser,
   input: CreateGalleryInput,
@@ -49,6 +54,8 @@ export async function createGalleryItem(
     },
   });
 }
+
+// delete a gallery item by its ID, ensuring it exists
 export async function deleteGalleryItem(id: string) {
   await prisma.galleryItem.delete({ where: { id } });
 }
