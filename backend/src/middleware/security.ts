@@ -14,7 +14,7 @@ export function securityHeaders(
   );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'",
+    "default-src 'self'; script-src 'self' ; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: ; font-src 'self'; connect-src 'self' ; frame-src 'self' ; object-src 'none'; base-uri 'self'; form-action 'self' ; frame-ancestors 'self'",
   );
   if (env.NODE_ENV === "production")
     res.setHeader(

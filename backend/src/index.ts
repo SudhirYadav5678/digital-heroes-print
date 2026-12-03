@@ -5,7 +5,7 @@ import { prisma } from "./config/prisma";
 const app = createApp();
 const server = app.listen(env.PORT, env.HOST, () =>
     console.log(
-        `Digital Heroes ready at ${env.APP_URL}${env.DEMO_MODE ? " (local demo mode)" : ""}`,
+        `Digital Heroes API ready at http://${env.HOST}:${env.PORT}${env.DEMO_MODE ? " (local demo mode)" : ""}`,
     ),
 );
 for (const signal of ["SIGINT", "SIGTERM"])

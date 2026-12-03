@@ -16,7 +16,7 @@ import {
 } from "../proofs/proofs.routes";
 import {
   paymentsRouter,
-  paymentWebhookRouter,
+  adminPaymentsRouter,
 } from "../payments/payments.routes";
 import { productionRouter } from "../production/production.routes";
 import { reportsRouter } from "../reports/reports.routes";
@@ -37,8 +37,6 @@ import { ensureRequestBody } from "../middleware/request.middleware";
 export const apiRouter = Router();
 const v1 = Router();
 
-// Signature verification must receive raw bytes, before the JSON parser below.
-v1.use("/payments", paymentWebhookRouter);
 v1.use(json({ limit: "20mb" }));
 v1.use(cookieParser());
 v1.use(ensureRequestBody);
@@ -65,6 +63,7 @@ v1.use("/admin", usersRouter);
 v1.use("/admin", productionRouter);
 v1.use("/admin", reportsRouter);
 v1.use("/admin/orders", adminProofsRouter);
+v1.use("/admin/orders", adminPaymentsRouter);
 v1.use("/admin/notifications", adminNotificationsRouter);
 v1.use("/admin/catalog", catalogAdminRouter);
 v1.use("/admin/catalog/templates", templatesRouter);

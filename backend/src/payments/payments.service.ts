@@ -1,134 +1,248 @@
-import Stripe from "stripe";
 import { env } from "../config/env";
-import { prisma } from "../config/prisma";
 import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import { ownedOrder } from "../orders/orders.access";
 import { notify } from "../notifications/notifications.service";
-import type { CheckoutResult, WebhookResult } from "./payments.types";
+import { paymentStore } from "./payment.repository";
+import { createUpiQr, createUpiUri, upiAmount, validUpiId } from "./upi.utils";
+import type {
+  CheckoutResult,
+  PaymentActor,
+  PaymentOrder,
+  PaymentResult,
+  PaymentStore,
+  UpiSubmission,
+  UpiReview,
+} from "./payments.types";
 
-
-export const stripe = env.STRIPE_SECRET_KEY
-  ? new Stripe(env.STRIPE_SECRET_KEY)
-  : null;
-
-// Mark an order as paid and notify the user
-export async function markPaid(id: string, method: string, paymentId?: string) {
-  const changed = await prisma.order.updateMany({
-    where: { id, paymentStatus: "UNPAID" },
-    data: {
-      paymentStatus: "PAID",
-      paymentMethod: method,
-      paymentIntentId: paymentId || null,
-    },
-  });
-
-  if (changed.count) {
-    const order = await prisma.order.findUniqueOrThrow({ where: { id } });
-    await notify(
+export interface PaymentDependencies {
+  store: PaymentStore;
+  payeeId: string;
+  payeeName: string;
+  demo: boolean;
+  qr: (uri: string) => Promise<string>;
+  notifyPaid: (order: PaymentOrder) => Promise<unknown>;
+  notifyRejected?: (order: PaymentOrder, note: string) => Promise<unknown>;
+}
+function owned(order: PaymentOrder | null, actor: PaymentActor): PaymentOrder {
+  if (!order || (actor.role !== "ADMIN" && order.userId !== actor.id))
+    throw new AppError("Order not found.", 404);
+  return order;
+}
+function reference(input: unknown) {
+  if (typeof input !== "string")
+    throw new AppError("Enter the 12-digit UPI reference number.", 400);
+  const value = input.replace(/\s/g, "");
+  if (!/^\d{12}$/.test(value))
+    throw new AppError("Enter the 12-digit UPI reference number.", 400);
+  return value;
+}
+export function createPaymentService(deps: PaymentDependencies) {
+  const configured = () =>
+    validUpiId(deps.payeeId) && !!deps.payeeName && deps.payeeName.length <= 80;
+  async function checkout(
+    id: string,
+    actor: PaymentActor,
+  ): Promise<CheckoutResult> {
+    const order = owned(await deps.store.readOrder(id), actor);
+    if (order.paymentStatus === "PAID") return { alreadyPaid: true };
+    if (order.paymentStatus !== "UNPAID")
+      throw new AppError("This order cannot accept another payment.", 409);
+    if (order.paymentMethod === "UPI_PENDING")
+      return { pendingReview: true, reference: order.paymentIntentId };
+    if (!configured())
+      throw new AppError("UPI payments are not configured.", 503);
+    const amount = upiAmount(order.pricingBreakdownJson);
+    const uri = createUpiUri({
+      payeeId: deps.payeeId,
+      payeeName: deps.payeeName,
+      amount,
+      orderId: order.id,
+      orderNumber: order.orderNumber,
+    });
+    return {
+      provider: "upi",
+      amount,
+      currency: "INR",
+      payeeId: deps.payeeId,
+      payeeName: deps.payeeName,
+      uri,
+      qrSvg: await deps.qr(uri),
+      orderReference: order.orderNumber,
+    };
+  }
+  async function submit(
+    id: string,
+    actor: PaymentActor,
+    input: UpiSubmission,
+  ): Promise<PaymentResult> {
+    if (!configured())
+      throw new AppError("UPI payments are not configured.", 503);
+    const value = reference(input?.reference);
+    return deps.store.transaction(async (tx) => {
+      const order = owned(await tx.findOrder(id), actor);
+      const amount = upiAmount(order.pricingBreakdownJson);
+      if (order.paymentStatus !== "UNPAID")
+        throw new AppError(
+          "This order cannot accept a payment submission.",
+          409,
+        );
+      if (order.paymentMethod === "UPI_PENDING") {
+        if (order.paymentIntentId === value)
+          return { status: "pending_review" as const, reference: value };
+        throw new AppError(
+          "Your payment reference is already under review. Wait for the studio before submitting another.",
+          409,
+        );
+      }
+      if (await tx.referenceInUse(value, id))
+        throw new AppError(
+          "This payment reference is already linked to another order.",
+          409,
+        );
+      const data = {
+        paymentStatus: "UNPAID",
+        paymentMethod: "UPI_PENDING",
+        paymentIntentId: value,
+      };
+      if (!(await tx.change(order, data)))
+        throw new AppError("Payment state changed. Refresh the order.", 409);
+      await tx.audit(actor, "UPI_PAYMENT_SUBMITTED", {
+        orderId: id,
+        reference: value,
+        amount,
+        currency: "INR",
+        payeeId: deps.payeeId,
+      });
+      return { status: "pending_review" as const, reference: value };
+    });
+  }
+  async function review(
+    id: string,
+    actor: PaymentActor,
+    input: UpiReview,
+  ): Promise<PaymentResult> {
+    if (actor.role !== "ADMIN")
+      throw new AppError("Administrator access required.", 403);
+    const value = reference(input?.reference);
+    if (!["CONFIRM", "REJECT"].includes(input?.action))
+      throw new AppError("Choose CONFIRM or REJECT.", 400);
+    const note = typeof input.note === "string" ? input.note.trim() : "";
+    if (note.length > 500 || (input.action === "REJECT" && note.length < 3))
+      throw new AppError(
+        "Provide a review note of 3–500 characters when rejecting a reference.",
+        400,
+      );
+    if (input.action === "CONFIRM" && input.fundsReceived !== true)
+      throw new AppError(
+        "Confirm that you checked receipt of the exact amount in your bank or UPI statement.",
+        400,
+      );
+    const result = await deps.store.transaction(async (tx) => {
+      const order = await tx.findOrder(id);
+      if (!order) throw new AppError("Order not found.", 404);
+      const amount = upiAmount(order.pricingBreakdownJson);
+      if (
+        input.action === "CONFIRM" &&
+        order.paymentStatus === "PAID" &&
+        order.paymentMethod === "UPI" &&
+        order.paymentIntentId === value
+      )
+        return { order, changed: false, status: "paid" as const };
+      if (
+        input.action === "REJECT" &&
+        order.paymentStatus === "UNPAID" &&
+        order.paymentMethod === "UPI_REJECTED" &&
+        order.paymentIntentId === value
+      )
+        return { order, changed: false, status: "rejected" as const };
+      if (
+        order.paymentStatus !== "UNPAID" ||
+        order.paymentMethod !== "UPI_PENDING" ||
+        order.paymentIntentId !== value
+      )
+        throw new AppError(
+          "This payment submission changed or is no longer pending. Refresh the order.",
+          409,
+        );
+      const data = {
+        paymentStatus: input.action === "CONFIRM" ? "PAID" : "UNPAID",
+        paymentMethod: input.action === "CONFIRM" ? "UPI" : "UPI_REJECTED",
+        paymentIntentId: value,
+      };
+      if (!(await tx.change(order, data)))
+        throw new AppError("Payment state changed. Refresh the order.", 409);
+      await tx.audit(
+        actor,
+        input.action === "CONFIRM"
+          ? "UPI_PAYMENT_CONFIRMED"
+          : "UPI_PAYMENT_REJECTED",
+        { orderId: id, reference: value, amount, currency: "INR", note },
+      );
+      return {
+        order: { ...order, ...data },
+        changed: true,
+        status:
+          input.action === "CONFIRM"
+            ? ("paid" as const)
+            : ("rejected" as const),
+      };
+    });
+    if (result.changed && result.status === "paid") {
+      try {
+        await deps.notifyPaid(result.order);
+      } catch {
+        console.error("[Payments] Unable to queue payment notification.");
+      }
+    }
+    if (result.changed && result.status === "rejected" && deps.notifyRejected) {
+      try {
+        await deps.notifyRejected(result.order, note);
+      } catch {
+        console.error("[Payments] Unable to queue review notification.");
+      }
+    }
+    return { status: result.status, reference: value };
+  }
+  async function demoPay(id: string, actor: PaymentActor) {
+    if (!deps.demo) throw new AppError("Demo payment is unavailable.", 404);
+    await deps.store.transaction(async (tx) => {
+      const order = owned(await tx.findOrder(id), actor);
+      if (order.paymentStatus !== "UNPAID")
+        throw new AppError("This order cannot accept another payment.", 409);
+      if (
+        !(await tx.change(order, {
+          paymentStatus: "PAID",
+          paymentMethod: "DEMO",
+          paymentIntentId: null,
+        }))
+      )
+        throw new AppError("Payment state changed.", 409);
+      await tx.audit(actor, "DEMO_PAYMENT_CONFIRMED", { orderId: id });
+    });
+  }
+  return { checkout, submit, review, demoPay };
+}
+const service = createPaymentService({
+  store: paymentStore,
+  payeeId: env.UPI_ID,
+  payeeName: env.UPI_PAYEE_NAME,
+  demo: env.DEMO_MODE,
+  qr: createUpiQr,
+  notifyPaid: (order) =>
+    notify(
       order,
       "PAYMENT_RECEIVED",
       "Payment received",
-      "Your payment is recorded. Approve your final proof to release production.",
-    );
-  }
-}
-
-// Create a Stripe checkout session for an order
-export async function checkout(order: any): Promise<CheckoutResult> {
-  if (order.paymentStatus === "PAID")
-    throw new AppError("This order is already paid.", 409);
-
-  if (!stripe) {
-    if (env.DEMO_MODE) return { demo: true };
-    throw new AppError("Checkout is not configured.", 503);
-  }
-
-  const price = JSON.parse(order.pricingBreakdownJson);
-
-  const session = await stripe.checkout.sessions.create(
-    {
-      mode: "payment",
-      customer_email: order.customerEmail,
-      client_reference_id: order.id,
-      metadata: { orderId: order.id },
-      payment_intent_data: { metadata: { orderId: order.id } },
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: price.currency,
-            unit_amount: Math.round(price.total * 100),
-            product_data: {
-              name: order.productName,
-              description: `${order.orderNumber} ? VAT included`,
-            },
-          },
-        },
-      ],
-      success_url: `${env.APP_URL}/#/orders/${order.id}?payment=success`,
-      cancel_url: `${env.APP_URL}/#/orders/${order.id}?payment=cancelled`,
-    },
-    {
-      idempotencyKey: `checkout-${order.id}-${Math.floor(Date.now() / 1800000)}`,
-    },
-  );
-
-  return { url: session.url };
-}
-
-
-// Create a checkout session for an order
-export async function createCheckout(id: string, user: SafeUser) {
-  return checkout(await ownedOrder(id, user));
-}
-
-// Mark an order as paid in demo mode
-export async function payWithDemo(id: string, user: SafeUser) {
-  if (!env.DEMO_MODE) throw new AppError("Demo payment is unavailable.", 404);
-  const order = await ownedOrder(id, user);
-  await markPaid(order.id, "DEMO");
-}
-
-// Process a Stripe webhook event
-export async function processWebhook(
-  rawBody: Buffer,
-  signature?: string,
-): Promise<WebhookResult> {
-  if (!stripe || !env.STRIPE_WEBHOOK_SECRET)
-    throw new AppError("Stripe webhook is not configured.", 503);
-  let event: Stripe.Event;
-  try {
-    event = stripe.webhooks.constructEvent(
-      rawBody,
-      signature || "",
-      env.STRIPE_WEBHOOK_SECRET,
-    );
-  } catch {
-    throw new AppError("Invalid webhook signature.", 400);
-  }
-  if (
-    event.type === "checkout.session.completed" ||
-    event.type === "checkout.session.async_payment_succeeded"
-  ) {
-    const session = event.data.object as Stripe.Checkout.Session;
-    const id = session.metadata?.orderId;
-    if (id && session.payment_status === "paid") {
-      const order = await prisma.order.findUnique({ where: { id } });
-      if (order) {
-        const price = JSON.parse(order.pricingBreakdownJson);
-        if (
-          session.amount_total !== Math.round(price.total * 100) ||
-          session.currency !== price.currency
-        )
-          throw new AppError("Payment amount mismatch.", 400);
-        await markPaid(
-          id,
-          "STRIPE",
-          String(session.payment_intent || session.id),
-        );
-      }
-    }
-  }
-  return { received: true };
-}
+      "Your UPI payment has been verified by the studio. Approve your final proof to release production.",
+    ),
+  notifyRejected: (order, note) =>
+    notify(
+      order,
+      "UPI_PAYMENT_REJECTED",
+      "UPI reference needs correction",
+      note,
+    ),
+});
+export const createCheckout = service.checkout;
+export const submitPayment = service.submit;
+export const reviewPayment = service.review;
+export const payWithDemo = service.demoPay;

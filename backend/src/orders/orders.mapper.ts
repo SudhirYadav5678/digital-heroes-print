@@ -4,6 +4,7 @@ import type { OrderWithProofs } from "./orders.types";
 export function orderDto(order: OrderWithProofs, admin = false) {
   const {
     paymentIntentId,
+    razorpayOrderId,
     outputDirectory,
     xeroPayloadJson,
     printFilesJson,
@@ -12,6 +13,19 @@ export function orderDto(order: OrderWithProofs, admin = false) {
   } = order;
   return {
     ...safe,
+    upiPayment: order.paymentMethod?.startsWith("UPI")
+      ? {
+          reference: paymentIntentId,
+          status:
+            order.paymentStatus === "PAID"
+              ? "paid"
+              : order.paymentStatus === "REFUNDED"
+                ? "refunded"
+                : order.paymentMethod === "UPI_REJECTED"
+                  ? "rejected"
+                  : "pending_review",
+        }
+      : null,
     configuration: JSON.parse(order.configurationJson),
     design: JSON.parse(order.designStateJson),
     pricing: JSON.parse(order.pricingBreakdownJson),
@@ -30,12 +44,12 @@ export function orderDto(order: OrderWithProofs, admin = false) {
     })),
     ...(admin
       ? {
-        printFiles: JSON.parse(printFilesJson).map((f: any) => ({
-          name: f.name,
-          mime: f.mime,
-        })),
-        xeroPayload: JSON.parse(xeroPayloadJson),
-      }
+          printFiles: JSON.parse(printFilesJson).map((f: any) => ({
+            name: f.name,
+            mime: f.mime,
+          })),
+          xeroPayload: JSON.parse(xeroPayloadJson),
+        }
       : {}),
   };
 }

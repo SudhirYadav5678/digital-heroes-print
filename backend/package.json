@@ -14,15 +14,20 @@
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:seed:catalog": "tsx scripts/seed-catalog.ts",
+    "db:deploy": "prisma migrate deploy",
+    "test:payments": "tsx --test tests/payments.test.ts"
   },
   "keywords": [],
   "type": "module",
   "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
     "@prisma/client": "^6.19.3",
     "@resvg/resvg-js": "^2.6.2",
     "@supabase/supabase-js": "^2.49.1",
     "bcryptjs": "^2.4.3",
+    "cloudinary": "2.11.0",
     "clsx": "^2.1.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -36,9 +41,10 @@
     "nodemailer": "^6.10.0",
     "papaparse": "^5.5.2",
     "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "5.4.624",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "stripe": "^17.7.0",
     "tailwind-merge": "^3.0.1"
   },
   "devDependencies": {
@@ -50,6 +56,7 @@
     "@types/node": "^22.13.0",
     "@types/nodemailer": "^6.4.17",
     "@types/papaparse": "^5.3.15",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.20",

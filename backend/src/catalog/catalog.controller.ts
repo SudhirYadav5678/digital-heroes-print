@@ -1,15 +1,17 @@
+import { asyncHandler } from "../middleware/async-handler";
 import type { NextFunction, Request, Response } from "express";
 import * as catalogService from "./catalog.service";
 
-
-//getcatalogs 
+//getcatalogs
 export async function getCatalog(
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
-    const division = req.query.division ? String(req.query.division) : undefined;
+    const division = req.query.division
+      ? String(req.query.division)
+      : undefined;
     const result = await catalogService.getCatalog(division);
     return res.json(result);
   } catch (err) {
@@ -20,7 +22,7 @@ export async function getCatalog(
 export async function getDivisions(
   _req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
     const divisions = await catalogService.getDivisions();
@@ -33,11 +35,11 @@ export async function getDivisions(
 export async function getProduct(
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
     const product = await catalogService.getProductByIdOrSlug(
-      String(req.params.slug)
+      String(req.params.slug),
     );
     return res.json({ product });
   } catch (err) {
@@ -48,7 +50,7 @@ export async function getProduct(
 export async function createProduct(
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
     const product = await catalogService.createParameterProduct(req.body);
@@ -61,15 +63,24 @@ export async function createProduct(
 export async function patchProduct(
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) {
   try {
     const product = await catalogService.updateParameterProduct(
       String(req.params.id),
-      req.body
+      req.body,
     );
     return res.json({ product });
   } catch (err) {
     return next(err);
   }
 }
+
+export const getAdminProducts = asyncHandler(async (_req, res) => {
+  res.json({ products: await catalogService.getAdminProducts() });
+});
+export const createDivision = asyncHandler(async (req, res) => {
+  res
+    .status(201)
+    .json({ division: await catalogService.createDivision(req.body) });
+});

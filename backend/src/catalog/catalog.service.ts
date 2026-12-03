@@ -9,8 +9,6 @@ import type {
   VolumeTier,
 } from "./catalog.types";
 
-
-
 function mapProduct(row: {
   id: string;
   divisionId: string;
@@ -114,7 +112,9 @@ export async function getDivisions() {
   });
 }
 
-export async function getProductByIdOrSlug(identifier: string): Promise<ProductDto> {
+export async function getProductByIdOrSlug(
+  identifier: string,
+): Promise<ProductDto> {
   const row = await prisma.product.findFirst({
     where: {
       OR: [{ id: identifier }, { slug: identifier }],
@@ -193,7 +193,7 @@ export async function createParameterProduct(input: {
             multiplier: 1.0,
             thickness: "250 micron",
           },
-        ]
+        ],
       ),
       finishesJson: JSON.stringify(
         input.finishes ?? [
@@ -203,14 +203,14 @@ export async function createParameterProduct(input: {
             flatFee: 0,
             perUnitFee: 0.02,
           },
-        ]
+        ],
       ),
       volumeTiersJson: JSON.stringify(
         input.volumeTiers ?? [
           { minQty: 50, discountPct: 10 },
           { minQty: 100, discountPct: 18 },
           { minQty: 250, discountPct: 28 },
-        ]
+        ],
       ),
       sizePresetsJson: JSON.stringify([
         {
@@ -233,7 +233,7 @@ export async function updateParameterProduct(
     baseSetupFee?: number;
     ratePerSqCm?: number;
     isActive?: boolean;
-  }
+  },
 ) {
   const existing = await prisma.product.findUnique({ where: { id } });
   if (!existing) {
@@ -256,4 +256,33 @@ export async function updateParameterProduct(
   });
 
   return mapProduct(updated);
+}
+
+export async function getAdminProducts() {
+  return (
+    await prisma.product.findMany({ orderBy: { createdAt: "desc" } })
+  ).map(mapProduct);
+}
+export async function createDivision(input: {
+  name?: string;
+  tagline?: string;
+  description?: string;
+}) {
+  const name = String(input.name || "")
+    .trim()
+    .slice(0, 80);
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  if (!slug) throw new AppError("Division name is required.", 400);
+  return prisma.division.create({
+    data: {
+      name,
+      slug,
+      tagline: String(input.tagline || "Custom made. Expertly finished.").slice(
+        0,
+        120,
+      ),
+      description: String(input.description || name).slice(0, 2000),
+      sortOrder: await prisma.division.count(),
+    },
+  });
 }

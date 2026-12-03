@@ -12,8 +12,12 @@ export function errorHandler(
   err: any,
   _req: Request,
   res: Response,
-  _next: NextFunction,
+  next: NextFunction,
 ) {
+  if (res.headersSent) return next(err);
+  // Download handlers may select an image/PDF type before storage fails.
+  res.removeHeader("Content-Disposition");
+  res.type("application/json");
   if (err instanceof AppError)
     return res.status(err.statusCode).json({ error: err.message });
   if (err?.type === "entity.too.large")
