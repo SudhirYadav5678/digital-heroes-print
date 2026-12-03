@@ -1,4 +1,3 @@
-import { createApp } from "../src/app";
+import { createApp } from "../src/app.js";
 
-// Vercel owns the HTTP listener; local development uses src/index.ts.
 export default createApp();
