@@ -1,0 +1,177 @@
+{
+  "executedAt": "2026-12-03T04:57:00.882Z",
+  "command": "npm run test:payments",
+  "passed": 42,
+  "failed": 0,
+  "scope": "Mock payment repository; fake qa@upi recipient; ephemeral HTTP server. No real PostgreSQL write, email or transfer.",
+  "tests": [
+    {
+      "name": "checkout uses the saved INR amount and configured recipient",
+      "passed": true
+    },
+    {
+      "name": "checkout requires configured UPI recipient",
+      "passed": true
+    },
+    {
+      "name": "another customer's order cannot be viewed or submitted",
+      "passed": true
+    },
+    {
+      "name": "foreign currency stays unchanged: usd",
+      "passed": true
+    },
+    {
+      "name": "foreign currency stays unchanged: gbp",
+      "passed": true
+    },
+    {
+      "name": "invalid payment amount is rejected: 0",
+      "passed": true
+    },
+    {
+      "name": "invalid payment amount is rejected: -1",
+      "passed": true
+    },
+    {
+      "name": "invalid payment amount is rejected: 0.001",
+      "passed": true
+    },
+    {
+      "name": "invalid payment amount is rejected: 123.45",
+      "passed": true
+    },
+    {
+      "name": "invalid payment amount is rejected: null",
+      "passed": true
+    },
+    {
+      "name": "paid checkout returns already paid and refunded checkout is rejected",
+      "passed": true
+    },
+    {
+      "name": "submitting a reference never marks the order paid",
+      "passed": true
+    },
+    {
+      "name": "client-supplied payment status and amount cannot mark the order paid",
+      "passed": true
+    },
+    {
+      "name": "duplicate submission is idempotent",
+      "passed": true
+    },
+    {
+      "name": "pending checkout does not return another payment QR",
+      "passed": true
+    },
+    {
+      "name": "pending reference cannot be replaced before review",
+      "passed": true
+    },
+    {
+      "name": "invalid reference is rejected: ",
+      "passed": true
+    },
+    {
+      "name": "invalid reference is rejected: 123",
+      "passed": true
+    },
+    {
+      "name": "invalid reference is rejected: 12345678901A",
+      "passed": true
+    },
+    {
+      "name": "invalid reference is rejected: 1234567890123",
+      "passed": true
+    },
+    {
+      "name": "invalid reference is rejected: null",
+      "passed": true
+    },
+    {
+      "name": "pasted whitespace is normalized",
+      "passed": true
+    },
+    {
+      "name": "one reference cannot be claimed by two orders concurrently",
+      "passed": true
+    },
+    {
+      "name": "an already verified reference cannot be reused",
+      "passed": true
+    },
+    {
+      "name": "only an admin can confirm or reject a reference",
+      "passed": true
+    },
+    {
+      "name": "confirmation requires explicit receipt verification",
+      "passed": true
+    },
+    {
+      "name": "admin-confirmed receipt marks the order paid and audits the reviewer",
+      "passed": true
+    },
+    {
+      "name": "racing admin confirmations settle and notify once",
+      "passed": true
+    },
+    {
+      "name": "rejection leaves the order unpaid and permits corrected submission",
+      "passed": true
+    },
+    {
+      "name": "duplicate rejection is idempotent",
+      "passed": true
+    },
+    {
+      "name": "rejecting a reference requires an explanatory note",
+      "passed": true
+    },
+    {
+      "name": "stale reference cannot be confirmed",
+      "passed": true
+    },
+    {
+      "name": "unsubmitted and refunded orders cannot be confirmed",
+      "passed": true
+    },
+    {
+      "name": "audit failure rolls back payment confirmation",
+      "passed": true
+    },
+    {
+      "name": "unknown review action is rejected",
+      "passed": true
+    },
+    {
+      "name": "UPI URI escapes names and preserves the exact amount",
+      "passed": true
+    },
+    {
+      "name": "malformed UPI IDs and invalid QR amounts are rejected",
+      "passed": true
+    },
+    {
+      "name": "QR is rendered locally as SVG",
+      "passed": true
+    },
+    {
+      "name": "demo payment is unavailable outside explicit demo mode",
+      "passed": true
+    },
+    {
+      "name": "checkout, submission and admin review endpoints require authentication",
+      "passed": true
+    },
+    {
+      "name": "public settings do not expose the UPI address",
+      "passed": true
+    },
+    {
+      "name": "former provider capture and webhook endpoints are not payment shortcuts",
+      "passed": true
+    }
+  ]
+}

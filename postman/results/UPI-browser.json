@@ -1,0 +1,620 @@
+{
+  "executedAt": "2026-12-03T05:01:19.646Z",
+  "scenarios": 68,
+  "failures": [],
+  "scope": "Real Next.js frontend; fake payment recipient and mocked API responses. No database writes or real bank transfer.",
+  "results": [
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "pending",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "reject-correct",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "admin-confirm",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "admin-reject",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 1,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "foreign-currency",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "unconfigured",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 360
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 768
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "refunded",
+      "checkoutCalls": 0,
+      "submitCalls": 0,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 1440
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 390
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "scenario": "submit",
+      "checkoutCalls": 1,
+      "submitCalls": 1,
+      "reviewCalls": 0,
+      "scroll": 1440
+    }
+  ]
+}

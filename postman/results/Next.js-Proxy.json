@@ -1,0 +1,1463 @@
+{
+  "environment": "Next.js-Proxy",
+  "executedAt": "2026-12-03T04:58:36.070Z",
+  "runner": "Newman 6.2.3",
+  "scope": "Public reads, validation failures, invalid-session guards, UPI configuration and removed webhook. No authenticated workflow writes, orders, emails or real payments.",
+  "plannedRequests": 111,
+  "executedRequests": 57,
+  "skippedRequests": [
+    {
+      "folder": "01 Safe public and validation checks",
+      "name": "Download a configured gallery image (optional)"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "customer login — sends an OTP email"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "customer verify login OTP — stores local session"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "admin login — sends an OTP email"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "admin verify login OTP — stores local session"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "Register test customer — sends OTP email"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "Verify registration OTP"
+    },
+    {
+      "folder": "03 Login and OTP (opt-in)",
+      "name": "Resend verification OTP — sends email"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "My orders"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Saved designs"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "My notifications"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Customer session profile"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Order detail"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Download invoice PDF"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Preview artwork using server renderer"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Download owned upload"
+    },
+    {
+      "folder": "04 Customer reads and proof preview (opt-in)",
+      "name": "Customer cannot read admin reports"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Update customer profile"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Upload CSV with variable data"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Upload small PNG /uploads/images"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Upload small PNG /uploads"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Save a test design"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Create a test order — may send email"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Request proof changes — may send email"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Approve final proof — changes production gate"
+    },
+    {
+      "folder": "05 Customer workflow writes (opt-in)",
+      "name": "Reorder a test order"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Production jobs"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "All users"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Auth events"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Admin catalog"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Outbox notifications"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Reports and currency-aware revenue"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Export accounting CSV"
+    },
+    {
+      "folder": "06 Admin reads (opt-in)",
+      "name": "Download production files"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Create test division"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Create test product"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Update created test product fee"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Create vector template"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Create gallery sample"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Publish revised proof"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Generate production files"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Move order to production"
+    },
+    {
+      "folder": "07 Admin workflow writes (opt-in)",
+      "name": "Update explicitly chosen test user"
+    },
+    {
+      "folder": "08 Manual UPI payment and admin receipt review (opt-in)",
+      "name": "Get server-priced UPI QR — read only"
+    },
+    {
+      "folder": "08 Manual UPI payment and admin receipt review (opt-in)",
+      "name": "Submit completed UPI reference — remains unpaid"
+    },
+    {
+      "folder": "08 Manual UPI payment and admin receipt review (opt-in)",
+      "name": "Inspect submitted reference on order"
+    },
+    {
+      "folder": "08 Manual UPI payment and admin receipt review (opt-in)",
+      "name": "Admin confirms matched bank receipt — marks paid"
+    },
+    {
+      "folder": "08 Manual UPI payment and admin receipt review (opt-in)",
+      "name": "Admin rejects reference — stays unpaid"
+    },
+    {
+      "folder": "08 Manual UPI payment and admin receipt review (opt-in)",
+      "name": "Local demo payment — only on explicit demo server"
+    },
+    {
+      "folder": "09 Cleanup and logout (opt-in)",
+      "name": "Delete created Saved design"
+    },
+    {
+      "folder": "09 Cleanup and logout (opt-in)",
+      "name": "Delete created Template"
+    },
+    {
+      "folder": "09 Cleanup and logout (opt-in)",
+      "name": "Delete created Gallery item"
+    },
+    {
+      "folder": "09 Cleanup and logout (opt-in)",
+      "name": "customer logout"
+    },
+    {
+      "folder": "09 Cleanup and logout (opt-in)",
+      "name": "admin logout"
+    }
+  ],
+  "assertions": 180,
+  "failures": [],
+  "executions": [
+    {
+      "name": "Health — PostgreSQL connectivity",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200,
+      "responseTimeMs": 930,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Database connected",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Public configuration — runtime inventory",
+      "method": "GET",
+      "path": "/api/v1/config",
+      "status": 200,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Public settings are typed",
+          "passed": true
+        },
+        {
+          "name": "No backend secrets exposed",
+          "passed": true
+        },
+        {
+          "name": "Security headers",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Catalog — discover IDs and valid artwork",
+      "method": "GET",
+      "path": "/api/v1/catalog",
+      "status": 200,
+      "responseTimeMs": 2088,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "products is an array",
+          "passed": true
+        },
+        {
+          "name": "divisions is an array",
+          "passed": true
+        },
+        {
+          "name": "templates is an array",
+          "passed": true
+        },
+        {
+          "name": "Catalog has products",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Divisions",
+      "method": "GET",
+      "path": "/api/v1/catalog/divisions",
+      "status": 200,
+      "responseTimeMs": 741,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "divisions is an array",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Product by slug",
+      "method": "GET",
+      "path": "/api/v1/catalog/products/race-event-numbers",
+      "status": 200,
+      "responseTimeMs": 740,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Product matches discovered ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Product by ID",
+      "method": "GET",
+      "path": "/api/v1/catalog/products/prod-race-event-numbers",
+      "status": 200,
+      "responseTimeMs": 769,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Product has materials and finishes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Pricing — saved numeric configuration",
+      "method": "POST",
+      "path": "/api/v1/pricing",
+      "status": 200,
+      "responseTimeMs": 807,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Server calculates a valid total",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Pricing rejects Zero quantity",
+      "method": "POST",
+      "path": "/api/v1/pricing",
+      "status": 400,
+      "responseTimeMs": 788,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Pricing rejects Oversized width",
+      "method": "POST",
+      "path": "/api/v1/pricing",
+      "status": 400,
+      "responseTimeMs": 739,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Pricing rejects unknown product",
+      "method": "POST",
+      "path": "/api/v1/pricing",
+      "status": 404,
+      "responseTimeMs": 781,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Malformed JSON is rejected",
+      "method": "POST",
+      "path": "/api/v1/pricing",
+      "status": 400,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Missing gallery image is rejected",
+      "method": "GET",
+      "path": "/api/v1/catalog/gallery/postman-missing-image/image",
+      "status": 404,
+      "responseTimeMs": 738,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unknown route is JSON 404",
+      "method": "GET",
+      "path": "/api/v1/postman-route-does-not-exist",
+      "status": 404,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Guest session is a visitor",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Guest is not authenticated",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid login is rejected before email delivery",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 400,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid registration is rejected",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 400,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PATCH /auth/me requires authentication",
+      "method": "PATCH",
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/catalog/products requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/catalog/products",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /admin/catalog/divisions requires authentication",
+      "method": "POST",
+      "path": "/api/v1/admin/catalog/divisions",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /catalog/admin/products requires authentication",
+      "method": "POST",
+      "path": "/api/v1/catalog/admin/products",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PATCH /catalog/admin/products/:id requires authentication",
+      "method": "PATCH",
+      "path": "/api/v1/catalog/admin/products/postman-missing",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /designer/preview requires authentication",
+      "method": "POST",
+      "path": "/api/v1/designer/preview",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /designs requires authentication",
+      "method": "GET",
+      "path": "/api/v1/designs",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /designs requires authentication",
+      "method": "POST",
+      "path": "/api/v1/designs",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "DELETE /designs/:id requires authentication",
+      "method": "DELETE",
+      "path": "/api/v1/designs/postman-missing",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /admin/catalog/gallery requires authentication",
+      "method": "POST",
+      "path": "/api/v1/admin/catalog/gallery",
+      "status": 401,
+      "responseTimeMs": 6,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "DELETE /admin/catalog/gallery/:id requires authentication",
+      "method": "DELETE",
+      "path": "/api/v1/admin/catalog/gallery/postman-missing",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /orders/:id/invoice requires authentication",
+      "method": "GET",
+      "path": "/api/v1/orders/postman-missing/invoice",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /notifications requires authentication",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/notifications requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/notifications",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /orders requires authentication",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /orders requires authentication",
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /orders/:id requires authentication",
+      "method": "GET",
+      "path": "/api/v1/orders/postman-missing",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /orders/:id/reorder requires authentication",
+      "method": "POST",
+      "path": "/api/v1/orders/postman-missing/reorder",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /orders/:id/checkout requires authentication",
+      "method": "POST",
+      "path": "/api/v1/orders/postman-missing/checkout",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /orders/:id/payments/upi/submit requires authentication",
+      "method": "POST",
+      "path": "/api/v1/orders/postman-missing/payments/upi/submit",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /orders/:id/demo-pay requires authentication",
+      "method": "POST",
+      "path": "/api/v1/orders/postman-missing/demo-pay",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /admin/orders/:id/payments/upi/review requires authentication",
+      "method": "POST",
+      "path": "/api/v1/admin/orders/postman-missing/payments/upi/review",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/jobs requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/jobs",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /admin/orders/:id/generate requires authentication",
+      "method": "POST",
+      "path": "/api/v1/admin/orders/postman-missing/generate",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PATCH /admin/orders/:id/status requires authentication",
+      "method": "PATCH",
+      "path": "/api/v1/admin/orders/postman-missing/status",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/orders/:id/files requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/orders/postman-missing/files",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /orders/:id/proof/review requires authentication",
+      "method": "POST",
+      "path": "/api/v1/orders/postman-missing/proof/review",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /admin/orders/:id/revisions requires authentication",
+      "method": "POST",
+      "path": "/api/v1/admin/orders/postman-missing/revisions",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/reports requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/reports",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/accounting requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/accounting",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /admin/catalog/templates requires authentication",
+      "method": "POST",
+      "path": "/api/v1/admin/catalog/templates",
+      "status": 401,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "DELETE /admin/catalog/templates/:id requires authentication",
+      "method": "DELETE",
+      "path": "/api/v1/admin/catalog/templates/postman-missing",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /uploads requires authentication",
+      "method": "POST",
+      "path": "/api/v1/uploads",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /uploads/images requires authentication",
+      "method": "POST",
+      "path": "/api/v1/uploads/images",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /uploads/csv requires authentication",
+      "method": "POST",
+      "path": "/api/v1/uploads/csv",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /uploads/:id requires authentication",
+      "method": "GET",
+      "path": "/api/v1/uploads/postman-missing",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/users requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "status": 401,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PATCH /admin/users/:id requires authentication",
+      "method": "PATCH",
+      "path": "/api/v1/admin/users/postman-missing",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /admin/auth-events requires authentication",
+      "method": "GET",
+      "path": "/api/v1/admin/auth-events",
+      "status": 401,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Manual UPI runtime readiness",
+      "method": "GET",
+      "path": "/api/v1/config",
+      "status": 200,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "UPI is the active provider",
+          "passed": true
+        },
+        {
+          "name": "New currency is INR",
+          "passed": true
+        },
+        {
+          "name": "Manual receipt verification mode",
+          "passed": true
+        },
+        {
+          "name": "UPI is configured",
+          "passed": true
+        },
+        {
+          "name": "Payment address stays private",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Former gateway webhook is unavailable",
+      "method": "POST",
+      "path": "/api/v1/payments/webhook",
+      "status": 404,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "Expected status",
+          "passed": true
+        },
+        {
+          "name": "JSON response",
+          "passed": true
+        },
+        {
+          "name": "Structured error",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

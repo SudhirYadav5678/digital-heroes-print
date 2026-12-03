@@ -1,0 +1,324 @@
+{
+  "routeCount": 53,
+  "requestCount": 111,
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register/verify-otp",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login/verify-otp",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/otp/resend",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/me",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/catalog/products",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/catalog/divisions",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/catalog",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/divisions",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/products/:slug",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/admin/products",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/catalog/admin/products/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/designer/preview",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/designs",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/designs",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/designs/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/gallery/:id/image",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/catalog/gallery",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/catalog/gallery/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/orders/:id/invoice",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/notifications",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/orders/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/reorder",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/checkout",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/payments/upi/submit",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/demo-pay",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/orders/:id/payments/upi/review",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/pricing",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/jobs",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/orders/:id/generate",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/orders/:id/status",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/orders/:id/files",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/proof/review",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/orders/:id/revisions",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/reports",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/accounting",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/config",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "protected": false,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/catalog/templates",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/catalog/templates/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/uploads",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/uploads/images",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "POST",
+      "path": "/uploads/csv",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/uploads/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/users/:id",
+      "protected": true,
+      "templatePresent": true
+    },
+    {
+      "method": "GET",
+      "path": "/admin/auth-events",
+      "protected": true,
+      "templatePresent": true
+    }
+  ]
+}

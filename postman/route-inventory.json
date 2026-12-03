@@ -1,0 +1,376 @@
+{
+  "source": "C:/Users/sudhi/digit-web-print/backend/src",
+  "routes": [
+    {
+      "router": "authRouter",
+      "method": "POST",
+      "path": "/auth/register",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "POST",
+      "path": "/auth/register/verify-otp",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "POST",
+      "path": "/auth/login",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "POST",
+      "path": "/auth/login/verify-otp",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "POST",
+      "path": "/auth/otp/resend",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "POST",
+      "path": "/auth/logout",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "GET",
+      "path": "/auth/me",
+      "source": "src/auth/auth.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "authRouter",
+      "method": "PATCH",
+      "path": "/auth/me",
+      "source": "src/auth/auth.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "catalogAdminRouter",
+      "method": "GET",
+      "path": "/admin/catalog/products",
+      "source": "src/catalog/catalog.admin.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "catalogAdminRouter",
+      "method": "POST",
+      "path": "/admin/catalog/divisions",
+      "source": "src/catalog/catalog.admin.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "catalogRouter",
+      "method": "GET",
+      "path": "/catalog",
+      "source": "src/catalog/catalog.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "catalogRouter",
+      "method": "GET",
+      "path": "/catalog/divisions",
+      "source": "src/catalog/catalog.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "catalogRouter",
+      "method": "GET",
+      "path": "/catalog/products/:slug",
+      "source": "src/catalog/catalog.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "catalogRouter",
+      "method": "POST",
+      "path": "/catalog/admin/products",
+      "source": "src/catalog/catalog.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "catalogRouter",
+      "method": "PATCH",
+      "path": "/catalog/admin/products/:id",
+      "source": "src/catalog/catalog.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "designerRouter",
+      "method": "POST",
+      "path": "/designer/preview",
+      "source": "src/designer/designer.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "designsRouter",
+      "method": "GET",
+      "path": "/designs",
+      "source": "src/designs/designs.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "designsRouter",
+      "method": "POST",
+      "path": "/designs",
+      "source": "src/designs/designs.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "designsRouter",
+      "method": "DELETE",
+      "path": "/designs/:id",
+      "source": "src/designs/designs.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "publicGalleryRouter",
+      "method": "GET",
+      "path": "/catalog/gallery/:id/image",
+      "source": "src/gallery/gallery.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "adminGalleryRouter",
+      "method": "POST",
+      "path": "/admin/catalog/gallery",
+      "source": "src/gallery/gallery.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "adminGalleryRouter",
+      "method": "DELETE",
+      "path": "/admin/catalog/gallery/:id",
+      "source": "src/gallery/gallery.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "invoicesRouter",
+      "method": "GET",
+      "path": "/orders/:id/invoice",
+      "source": "src/invoices/invoices.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "customerNotificationsRouter",
+      "method": "GET",
+      "path": "/notifications",
+      "source": "src/notifications/notifications.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "adminNotificationsRouter",
+      "method": "GET",
+      "path": "/admin/notifications",
+      "source": "src/notifications/notifications.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "ordersRouter",
+      "method": "GET",
+      "path": "/orders",
+      "source": "src/orders/orders.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "ordersRouter",
+      "method": "POST",
+      "path": "/orders",
+      "source": "src/orders/orders.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "ordersRouter",
+      "method": "GET",
+      "path": "/orders/:id",
+      "source": "src/orders/orders.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "ordersRouter",
+      "method": "POST",
+      "path": "/orders/:id/reorder",
+      "source": "src/orders/orders.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "paymentsRouter",
+      "method": "POST",
+      "path": "/orders/:id/checkout",
+      "source": "src/payments/payments.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "paymentsRouter",
+      "method": "POST",
+      "path": "/orders/:id/payments/upi/submit",
+      "source": "src/payments/payments.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "paymentsRouter",
+      "method": "POST",
+      "path": "/orders/:id/demo-pay",
+      "source": "src/payments/payments.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "adminPaymentsRouter",
+      "method": "POST",
+      "path": "/admin/orders/:id/payments/upi/review",
+      "source": "src/payments/payments.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "pricingRouter",
+      "method": "POST",
+      "path": "/pricing",
+      "source": "src/pricing/pricing.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "productionRouter",
+      "method": "GET",
+      "path": "/admin/jobs",
+      "source": "src/production/production.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "productionRouter",
+      "method": "POST",
+      "path": "/admin/orders/:id/generate",
+      "source": "src/production/production.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "productionRouter",
+      "method": "PATCH",
+      "path": "/admin/orders/:id/status",
+      "source": "src/production/production.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "productionRouter",
+      "method": "GET",
+      "path": "/admin/orders/:id/files",
+      "source": "src/production/production.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "customerProofsRouter",
+      "method": "POST",
+      "path": "/orders/:id/proof/review",
+      "source": "src/proofs/proofs.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "adminProofsRouter",
+      "method": "POST",
+      "path": "/admin/orders/:id/revisions",
+      "source": "src/proofs/proofs.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "reportsRouter",
+      "method": "GET",
+      "path": "/admin/reports",
+      "source": "src/reports/reports.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "reportsRouter",
+      "method": "GET",
+      "path": "/admin/accounting",
+      "source": "src/reports/reports.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "systemRouter",
+      "method": "GET",
+      "path": "/config",
+      "source": "src/system/system.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "systemRouter",
+      "method": "GET",
+      "path": "/health",
+      "source": "src/system/system.routes.ts",
+      "protected": false
+    },
+    {
+      "router": "templatesRouter",
+      "method": "POST",
+      "path": "/admin/catalog/templates",
+      "source": "src/templates/templates.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "templatesRouter",
+      "method": "DELETE",
+      "path": "/admin/catalog/templates/:id",
+      "source": "src/templates/templates.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "uploadsRouter",
+      "method": "POST",
+      "path": "/uploads",
+      "source": "src/uploads/uploads.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "uploadsRouter",
+      "method": "POST",
+      "path": "/uploads/images",
+      "source": "src/uploads/uploads.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "uploadsRouter",
+      "method": "POST",
+      "path": "/uploads/csv",
+      "source": "src/uploads/uploads.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "uploadsRouter",
+      "method": "GET",
+      "path": "/uploads/:id",
+      "source": "src/uploads/uploads.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "usersRouter",
+      "method": "GET",
+      "path": "/admin/users",
+      "source": "src/users/users.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "usersRouter",
+      "method": "PATCH",
+      "path": "/admin/users/:id",
+      "source": "src/users/users.routes.ts",
+      "protected": true
+    },
+    {
+      "router": "usersRouter",
+      "method": "GET",
+      "path": "/admin/auth-events",
+      "source": "src/users/users.routes.ts",
+      "protected": true
+    }
+  ]
+}

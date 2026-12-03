@@ -1,110 +1,66 @@
-# Digital Heroes — web-to-print platform
+# Digital Heroes
 
-A working React/TypeScript frontend and Express/Prisma backend built from the supplied project and Level 2 PRD. The application includes a six-division print shop, live pricing, constrained designer, CSV personalisation, versioned proof approvals, per-order checkout, customer workspace, and production administration.
+Next.js frontend and modular Express/TypeScript backend for a web-to-print shop. The current project uses the existing PostgreSQL database, Cloudinary file storage and manual UPI payments in INR.
 
-## Run on Windows
+## Run locally
 
-Install Node.js 22.13 or newer. Double-click **Start-Digital-Heroes.cmd**. It installs missing dependencies, creates the local database, seeds the catalog, builds the frontend, and starts the server.
+Keep private credentials in `backend/.env`. Use `backend/.env.example` as the configuration reference; never commit or share a filled environment file.
 
-Or run these commands from this directory:
+In one terminal:
 
-```sh
-npm --prefix backend ci
-npm run setup
+```powershell
+cd backend
+npm install
+npm run db:generate
 npm run dev
 ```
 
-Open **http://localhost:4000**. Keep the terminal running. Stop the server with Ctrl+C.
+The configured API runs at `http://127.0.0.1:4100`. In a second terminal:
 
-`npm run setup` is for the local SQLite demonstration. It creates a fresh random JWT secret in an ignored `backend/.env` when that file does not exist. It does not use credentials from the original uploaded project. Repeated setup preserves existing customer orders and product edits.
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-## Local demonstration accounts
+Open `http://127.0.0.1:3000`. The frontend proxies `/api/v1` to `BACKEND_URL`, defaulting to `http://127.0.0.1:4100`. Sign-in uses password plus email OTP. Use your existing customer/admin accounts.
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Customer | customer@digitalheroes.test | CustomerDemo2026! |
-| Administrator | admin@digitalheroes.test | AdminDemo2026! |
+PostgreSQL migrations are in `backend/prisma/migrations`. Use `npm run db:deploy` when setting up a database that needs those committed migrations. Manual UPI itself requires no new migration. Existing database records and historical payment fields are retained.
 
-Choose the matching account button on the sign-in page. Submit the form, then use the local verification code shown on screen. New customer registration also works in local demo mode.
+## Features
 
-Demo checkout is clearly labelled and never charges money. Emails are recorded in the admin outbox when SMTP is absent. Demo accounts and displayed OTP codes are disabled for production; production startup refuses `DEMO_MODE=true`.
+- Product catalog, configurable sizes/materials/finishes, server-calculated pricing and quantity discounts.
+- Artwork editor, templates, private image uploads and CSV personalisation for products enabled by an admin.
+- Saved designs, orders, versioned proof review, invoices and customer notifications.
+- Mobile layouts, dark/light themes and account logout.
+- UPI QR/payment link, customer reference submission and admin receipt verification.
+- Admin catalog/gallery management, production pipeline, file generation/downloads, reports and accounting export.
+- Cloudinary uploads with local and legacy Supabase storage compatibility.
 
-## Included functionality
+## Payments
 
-- Six configurable product divisions, template groups and a gallery. Studio samples are labelled; admins can publish actual client images and project details.
-- Dynamic dimensions, materials, finishes, quantities, automatic volume tiers, VAT-inclusive totals and authoritative server-side pricing.
-- Bundled Liberation print fonts with their SIL Open Font License. Browser editing, text measurement and server rendering use the same font files; approved previews are rendered by the production engine.
-- Artwork editor with text, fonts, colours, shapes, logos, layer positioning, rotation, safe-zone constraints and per-placeholder fitting rules.
-- PNG, JPEG, WebP, self-contained SVG, single-page PDF and PDF-compatible AI uploads. Artwork is validated and flattened into a private PNG; PDF output is a high-resolution raster print PDF, not an editable vector PDF. AI files without PDF compatibility must be exported as PDF/SVG/PNG first.
-- Authenticated Cloudinary image uploads and raw CSV-file uploads, with provider metadata stored in the database. CSV header mapping, first-row preview, all-row text-fit validation and one PDF/PNG pair per variable-data row.
-- Customer accounts, profile updates, saved designs and fit scores, order history, proof states, invoices/receipts, order notifications and one-click reorder at current prices.
-- Versioned, immutable proof snapshots; revision requests and approval identity/timestamp. Only the placing customer can approve a proof.
-- Stripe-hosted transactional checkout and signature-verified payment webhooks. The server validates the exact total and currency; duplicate payment events do not resend payment notifications.
-- Admin job search/filtering, production pipeline, readiness checks, private production downloads, ZIP bundles, reports, accounting CSV, user roles, product settings, template creation/removal and gallery management.
-- Order/proof/completion notifications via SMTP, with a recorded delivery state.
-- Local private storage for an unconfigured development demo; authenticated Cloudinary assets for production uploads and files. Optional legacy Supabase Storage support remains available. Customer APIs never return production file paths or production downloads.
-- Full PostgreSQL migration history, including the tables missing from the original project. A matching SQLite schema supports local use.
+Set `UPI_ID`, `UPI_PAYEE_NAME` and `CURRENCY=inr` in the private backend environment, then restart the backend. The supplied receiver details have been configured locally; they are excluded from the shareable Postman bundle.
 
-## Commands
+The customer pays through their UPI app and submits the 12-digit RRN. The order stays unpaid while the reference is pending. An admin must check the actual receipt, recipient and exact amount in the bank statement before selecting **Confirm payment received**. Rejection requires a note and allows the customer to correct the reference.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run setup` | Generate the SQLite client, initialise the local database, seed and build |
-| `npm run dev` | Build the frontend and watch backend source changes |
-| `npm start` | Build the frontend and start the backend |
-| `npm run build` | Check both TypeScript projects and bundle the frontend |
-| `npm test` | Run isolated domain, HTTP workflow and signed-webhook tests |
-| `npm run db:production` | Generate the PostgreSQL client and apply committed migrations |
-| `npm run db:seed` | Seed catalog content; demo users are created only in demo mode |
-| `npm run admin:create` | Create/promote an admin, prompting for credentials |
+New orders use INR with the catalog's existing numeric prices. Existing orders keep their saved currency and amount. UPI checkout requires an INR order. Production still requires both payment and approval of the latest proof. Configure the business's actual prices and tax settings before accepting customers.
 
-Frontend changes are bundled on each start/build. After editing frontend source during development, rerun `npm run build` and refresh the page; the backend watcher handles backend changes.
-
-## Typical workflow
-
-1. Browse the print shop, configure a product and inspect the live VAT-inclusive price.
-2. Open the designer. Edit a template, add text/shapes/logo, or upload finished artwork. Drag layers or enter exact dimensions.
-3. For a variable-data product, load the example CSV or upload your own. Map text layers to column names, then preview the proof. Every row is checked on the server.
-4. Save the design or create an order with delivery details. Orders begin unpaid with proof v1.
-5. Review the current proof. Request changes or tick the artwork confirmation and approve it. Complete checkout.
-6. Sign in as admin. Open the job in Production. If needed, create a revised proof; previous approvals and file readiness are cleared.
-7. Once the latest proof is customer-approved and the order is paid, generate print files. Download the ZIP or individual PDF/PNG files.
-8. Move the job through PROOF → PRODUCTION → COMPLETED. Completed jobs stay retrievable. The customer can reorder without redesigning.
-
-## Configuration and deployment
-
-Read **docs/DEPLOYMENT.md** before connecting production services. For image/CSV storage, follow **docs/CLOUDINARY.md** and add your Cloudinary credentials to `backend/.env`.
-
-Currency defaults to GBP and VAT to 20%, matching the original project's UK sample data; both are configurable. Configure your real tax settings, product rates, material specifications and gallery work before accepting live orders.
-
-The repository contains Vercel configuration and an API entry point, but no deployment has been created and no live account has been modified. Use a new Vercel account and Supabase project if submitting against the supplied PRD. Real Stripe, SMTP, Supabase and hosting credentials are intentionally not included.
-
-## Operational limits
-
-Uploads are limited to 12 MB locally and 3 MB on Vercel (to stay within the function request limit after base64 encoding). PNG uploads are limited to 20 megapixels; PDFs must have one page. SVG uploads must contain vector artwork without scripts or external references. Finished artwork must meet the product's effective DPI at its placed size.
-
-CSV jobs accept up to 1,000 rows, subject to quantity and rendering limits. Each output is capped at 40 megapixels; a batch is capped at 400 megapixels locally and 100 megapixels on Vercel. Split larger jobs into smaller orders. This implementation renders in the authenticated server request; a durable worker queue is the next scaling step for very large production jobs. Completed print PDFs contain flattened RGB artwork with explicit physical dimensions, bleed/trim boxes and corresponding DPI-tagged PNGs.
-
-## Verification
-
-TypeScript compilation, frontend bundling, all 36 automated checks and HTTP smoke checks passed. All six seeded product templates also passed server-side price and artwork validation. The test suite covers pricing boundaries, CSV fitting, registration OTP consumption, customer isolation, immutable proofs, revision relocking, payment signatures, amount/currency validation, PDF/PNG output, invoices, reordering, upload security and catalog permissions.
-
-Live Stripe transactions, SMTP delivery, hosted PostgreSQL/Cloudinary storage and the Vercel deployment require your account configuration and have not been exercised against live services. Browser screenshots and interactive visual QA were blocked by the desktop browser runtime service; responsive layouts were implemented and compiled but not visually inspected in a browser.
-
-See **docs/BACKEND_STRUCTURE.md** for the module structure and request flow.
+See [manual UPI configuration and API flow](backend/docs/MANUAL_UPI.md). This integration does not automatically reconcile bank transfers or initiate refunds.
 
 ## Source layout
 
-- `frontend/src/`: React screens, artwork editor, original SVG illustrations and responsive CSS.
-- `backend/src/auth/`: OTP authentication, JWT sessions and profile services.
-- `backend/src/catalog/`: public catalog and validated administration.
-- `backend/src/api/api.routes.ts`: central API versioning, route mounting and raw-webhook/JSON-parser order.
-- `backend/src/orders/`, `proofs/`, `payments/`, `production/`: feature controllers, services, routes and request types.
-- `backend/src/designer/`, `designs/`, `uploads/`, `pricing/`: artwork, saved designs, upload handling and pricing modules.
-- `backend/src/gallery/`, `templates/`, `reports/`, `notifications/`: catalog administration, analytics and communications.
-- `backend/src/print/`, `invoices/`, `storage/`: focused renderers, authenticated Cloudinary/private storage adapters and invoice generation.
-- `backend/prisma/`: PostgreSQL schema/migrations, SQLite schema and catalog seed.
-- `backend/tests/`: domain, HTTP integration and webhook tests using separate temporary databases.
-- `api/index.ts` and `vercel.json`: hosted API entry and build configuration.
+`frontend/src/app` contains Next.js routes; `frontend/src/features/payments` contains customer checkout and admin review controls. Shared screens, components and styles are under `frontend/src`.
 
-Do not share `backend/.env`, databases, runtime `backend/data/`, or `node_modules`. The delivery ZIP excludes those files.
+`backend/src` separates features into modules such as `auth`, `catalog`, `uploads`, `storage`, `orders`, `proofs`, `payments`, `production` and `reports`. Each feature owns its routes, controllers, services and types. `backend/src/api/api.routes.ts` mounts the API routes under `/api/v1`.
+
+## Verification and API sharing
+
+```powershell
+npm --prefix backend run build
+npm --prefix backend run test:payments
+npm --prefix frontend run build
+```
+
+The `postman` folder contains a Postman v2.1 collection, two blank environments, a CSV fixture, a route inventory and sanitised test results. Import the collection plus either environment and run it with default flags for safe public/validation/authentication checks. Read `postman/README.md` before enabling authenticated writes. Filled sessions, OTPs, passwords, payment addresses and response bodies are excluded from the shared results.
+
+The payment tests use a mock repository; browser checks use a fake receiver and mocked order/payment responses. No real bank transfer has been made by automated testing. Authenticated Postman workflow writes remain opt-in. No deployment, git commit or push is performed as part of these changes.

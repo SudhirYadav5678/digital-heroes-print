@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-03T04:58:36.072Z",
+  "runs": [
+    {
+      "environment": "Local-API",
+      "executedAt": "2026-12-03T04:58:14.280Z",
+      "runner": "Newman 6.2.3",
+      "scope": "Public reads, validation failures, invalid-session guards, UPI configuration and removed webhook. No authenticated workflow writes, orders, emails or real payments.",
+      "plannedRequests": 111,
+      "executedRequests": 57,
+      "assertions": 180,
+      "failures": [],
+      "skippedRequests": 54
+    },
+    {
+      "environment": "Next.js-Proxy",
+      "executedAt": "2026-12-03T04:58:36.070Z",
+      "runner": "Newman 6.2.3",
+      "scope": "Public reads, validation failures, invalid-session guards, UPI configuration and removed webhook. No authenticated workflow writes, orders, emails or real payments.",
+      "plannedRequests": 111,
+      "executedRequests": 57,
+      "assertions": 180,
+      "failures": [],
+      "skippedRequests": 54
+    }
+  ],
+  "upiIsolatedTests": {
+    "passed": 42,
+    "failed": 0,
+    "repository": "In-memory mock; HTTP auth guards use ephemeral Express server",
+    "realBankTransfer": false
+  },
+  "upiBrowser": {
+    "scenarios": 68,
+    "failures": 0,
+    "widths": [
+      360,
+      390,
+      768,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "scope": "Real Next.js frontend; fake payment recipient and mocked API responses. No database writes or real bank transfer."
+  },
+  "builds": {
+    "backend": "TypeScript passed",
+    "frontend": "Next.js production build passed"
+  },
+  "limitations": [
+    "No real bank transfer or receipt verified.",
+    "No authenticated Postman workflow writes or email-sending OTP flow run against the existing database.",
+    "Unit tests use an in-memory repository, not a PostgreSQL concurrency integration test.",
+    "Browser order/payment responses are mocked; UPI app hand-off is inspected as a link, not executed."
+  ]
+}
