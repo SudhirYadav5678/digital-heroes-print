@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireRole } from "../middleware/auth.middleware";
-import * as controller from "./gallery.controller";
+import { requireRole } from "../middleware/auth.middleware.js";
+import * as controller from "./gallery.controller.js";
 
 
 export const publicGalleryRouter = Router();

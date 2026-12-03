@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
 
 // send an email notification to a customer about an order event, recording the notification in the database and attempting delivery via SMTP if configured
 export async function notify(

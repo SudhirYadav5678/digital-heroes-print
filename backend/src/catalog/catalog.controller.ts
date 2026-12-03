@@ -1,6 +1,6 @@
-import { asyncHandler } from "../middleware/async-handler";
+import { asyncHandler } from "../middleware/async-handler.js";
 import type { NextFunction, Request, Response } from "express";
-import * as catalogService from "./catalog.service";
+import * as catalogService from "./catalog.service.js";
 
 //getcatalogs
 export async function getCatalog(

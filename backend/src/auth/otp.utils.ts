@@ -1,5 +1,5 @@
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
-import { env } from "../config/env";
+import { env } from "../config/env.js";
 
 export const OTP_EXPIRY_MS = 10 * 60 * 1000;
 export const OTP_RESEND_INTERVAL_MS = 60 * 1000;

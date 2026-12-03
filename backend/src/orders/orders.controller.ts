@@ -1,6 +1,6 @@
-import { asyncHandler } from "../middleware/async-handler";
-import * as service from "./orders.service";
-import { orderDto } from "./orders.mapper";
+import { asyncHandler } from "../middleware/async-handler.js";
+import * as service from "./orders.service.js";
+import { orderDto } from "./orders.mapper.js";
 
 export const listOrders = asyncHandler(async (req, res) => {
   res.json({ orders: await service.listOrders(req.user!) });

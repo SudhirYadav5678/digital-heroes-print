@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { createCanvas, DOMMatrix, ImageData, Path2D } from "@napi-rs/canvas";
-import "../print/fonts.utils";
-import { AppError } from "../middleware/error.middleware";
+import "../print/fonts.utils.js";
+import { AppError } from "../middleware/error.middleware.js";
 
 // rasterize a single-page PDF or PDF-compatible AI file into a PNG image, ensuring it does not exceed the specified pixel limit
 export async function rasterizePdf(bytes: Uint8Array, maxPixels = 16000000) {

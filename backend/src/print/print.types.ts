@@ -1,4 +1,4 @@
-import type { StoredAsset } from "../storage/storage.types";
+import type { StoredAsset } from "../storage/storage.types.js";
 export interface PrintFile {
   name: string;
   path: string;

@@ -1,7 +1,7 @@
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import { normalizeDesign } from "../designer/design.utils";
-import type { CreateTemplateInput } from "./templates.types";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { normalizeDesign } from "../designer/design.utils.js";
+import type { CreateTemplateInput } from "./templates.types.js";
 
 
 // create a new template for a product 

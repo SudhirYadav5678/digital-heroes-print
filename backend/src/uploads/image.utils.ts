@@ -1,8 +1,8 @@
 import { Resvg } from "@resvg/resvg-js";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
-import { AppError } from "../middleware/error.middleware";
-import { fontFiles } from "../print/fonts.utils";
-import { rasterizePdf } from "./pdf.utils";
+import { AppError } from "../middleware/error.middleware.js";
+import { fontFiles } from "../print/fonts.utils.js";
+import { rasterizePdf } from "./pdf.utils.js";
 
 // normalize an image file, converting it to PNG format and ensuring it meets size and format requirements
 export async function normalizeImage(

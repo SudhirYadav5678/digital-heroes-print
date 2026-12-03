@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireAuth } from "../middleware/auth.middleware";
-import * as controller from "./uploads.controller";
+import { requireAuth } from "../middleware/auth.middleware.js";
+import * as controller from "./uploads.controller.js";
 
 export const uploadsRouter = Router();
 uploadsRouter.post("/", requireAuth, controller.createUpload);

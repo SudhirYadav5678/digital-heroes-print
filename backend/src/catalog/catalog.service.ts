@@ -1,5 +1,5 @@
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
 import type {
   FinishOption,
   MaterialOption,
@@ -7,7 +7,7 @@ import type {
   SizePreset,
   TemplateElement,
   VolumeTier,
-} from "./catalog.types";
+} from "./catalog.types.js";
 
 function mapProduct(row: {
   id: string;

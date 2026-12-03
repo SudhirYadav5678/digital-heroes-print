@@ -1,14 +1,14 @@
 import crypto from "node:crypto";
 import { loadImage } from "@napi-rs/canvas";
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import { ownedOrder } from "../orders/orders.access";
-import { writePrivate, readStoredUpload } from "../storage/storage.service";
-import { normalizeImage } from "./image.utils";
-import { validateCsv, MAX_CSV_BYTES } from "./csv.utils";
-import type { UploadInput } from "./uploads.types";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { SafeUser } from "../auth/auth.types.js";
+import { ownedOrder } from "../orders/orders.access.js";
+import { writePrivate, readStoredUpload } from "../storage/storage.service.js";
+import { normalizeImage } from "./image.utils.js";
+import { validateCsv, MAX_CSV_BYTES } from "./csv.utils.js";
+import type { UploadInput } from "./uploads.types.js";
 
 
 // decode a base64-encoded upload, ensuring it is within the specified size limit and contains valid characters

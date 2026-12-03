@@ -1,10 +1,10 @@
 import path from "node:path";
 import express from "express";
-import { apiRouter } from "./api/api.routes";
-import { corsMiddleware } from "./middleware/cors.middleware";
-import { securityHeaders } from "./middleware/security";
-import { noStore } from "./middleware/request.middleware";
-import { errorHandler } from "./middleware/error.middleware";
+import { apiRouter } from "./api/api.routes.js";
+import { corsMiddleware } from "./middleware/cors.middleware.js";
+import { securityHeaders } from "./middleware/security.js";
+import { noStore } from "./middleware/request.middleware.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 
 export function createApp() {
     const app = express();

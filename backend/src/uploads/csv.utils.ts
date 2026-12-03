@@ -1,6 +1,6 @@
 import Papa from "papaparse";
-import { AppError } from "../middleware/error.middleware";
-import type { CsvDocument } from "./uploads.types";
+import { AppError } from "../middleware/error.middleware.js";
+import type { CsvDocument } from "./uploads.types.js";
 export const MAX_CSV_BYTES = 1024 * 1024;
 
 // validate a CSV file, ensuring it is UTF-8 encoded, has valid headers, and contains a reasonable number of rows and columns

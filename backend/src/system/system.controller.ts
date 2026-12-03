@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
-import { asyncHandler } from "../middleware/async-handler";
-import * as service from "./system.service";
+import { asyncHandler } from "../middleware/async-handler.js";
+import * as service from "./system.service.js";
 
 export const getConfig = asyncHandler(async (_req, res) => {
   res.json(service.getPublicConfig());

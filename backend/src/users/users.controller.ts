@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import type { UserRole } from "../auth/auth.types";
-import type { AuthenticatedRequest } from "../middleware/auth.middleware";
-import * as usersService from "./users.service";
+import type { UserRole } from "../auth/auth.types.js";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
+import * as usersService from "./users.service.js";
 
 export async function getUsers(
     _req: Request,

@@ -1,17 +1,17 @@
 import JSZip from "jszip";
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import type { Download } from "../utils/download.types";
-import type { PrintFile } from "../print/print.types";
-import { ownedOrder } from "../orders/orders.access";
-import { orderDto } from "../orders/orders.mapper";
-import { makePrintFiles } from "../print/print.service";
-import { readPrivate } from "../storage/storage.service";
-import { notify } from "../notifications/notifications.service";
-import { safeName } from "../utils/file.utils";
-import { stages, pageNumber, canDownloadProduction } from "./production.utils";
-import type { JobsQuery } from "./production.types";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { SafeUser } from "../auth/auth.types.js";
+import type { Download } from "../utils/download.types.js";
+import type { PrintFile } from "../print/print.types.js";
+import { ownedOrder } from "../orders/orders.access.js";
+import { orderDto } from "../orders/orders.mapper.js";
+import { makePrintFiles } from "../print/print.service.js";
+import { readPrivate } from "../storage/storage.service.js";
+import { notify } from "../notifications/notifications.service.js";
+import { safeName } from "../utils/file.utils.js";
+import { stages, pageNumber, canDownloadProduction } from "./production.utils.js";
+import type { JobsQuery } from "./production.types.js";
 
 export async function listJobs(query: JobsQuery) {
   const status = query.status ? String(query.status) : undefined,

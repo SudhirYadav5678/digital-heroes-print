@@ -1,8 +1,8 @@
 import type { UploadApiOptions } from "cloudinary";
-import { cloudinary } from "../config/cloudinary";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import type { CloudinaryAsset } from "./storage.types";
+import { cloudinary } from "../config/cloudinary.js";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { CloudinaryAsset } from "./storage.types.js";
 
 interface UploadResult {
   asset_id: string;

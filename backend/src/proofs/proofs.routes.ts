@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireAuth, requireRole } from "../middleware/auth.middleware";
-import * as controller from "./proofs.controller";
+import { requireAuth, requireRole } from "../middleware/auth.middleware.js";
+import * as controller from "./proofs.controller.js";
 export const customerProofsRouter = Router();
 export const adminProofsRouter = Router();
 customerProofsRouter.post(

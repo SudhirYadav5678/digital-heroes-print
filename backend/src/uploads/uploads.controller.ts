@@ -1,6 +1,6 @@
-import { asyncHandler } from "../middleware/async-handler";
-import { safeName } from "../utils/file.utils";
-import * as service from "./uploads.service";
+import { asyncHandler } from "../middleware/async-handler.js";
+import { safeName } from "../utils/file.utils.js";
+import * as service from "./uploads.service.js";
 
 export const createUpload = asyncHandler(async (req, res) => {
   res.status(201).json(await service.createUpload(req.user!, req.body));

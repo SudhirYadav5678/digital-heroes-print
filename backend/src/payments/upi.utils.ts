@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { AppError } from "../middleware/error.middleware";
+import { AppError } from "../middleware/error.middleware.js";
 
 export function validUpiId(value: string) {
   return /^[a-z0-9][a-z0-9._-]{0,255}@[a-z][a-z0-9.-]{1,63}$/i.test(value);

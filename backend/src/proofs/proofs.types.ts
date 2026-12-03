@@ -1,4 +1,4 @@
-import type { Design } from "../designer/designer.types";
+import type { Design } from "../designer/designer.types.js";
 export interface ReviewProofInput {
   version: number;
   action: "APPROVE" | "CHANGES";

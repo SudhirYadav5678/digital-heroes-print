@@ -1,16 +1,16 @@
-import type { OrderWithProofs } from "../orders/orders.types";
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import { ownedOrder } from "../orders/orders.access";
-import { normalizeDesign, validateFitting } from "../designer/design.utils";
+import type { OrderWithProofs } from "../orders/orders.types.js";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { SafeUser } from "../auth/auth.types.js";
+import { ownedOrder } from "../orders/orders.access.js";
+import { normalizeDesign, validateFitting } from "../designer/design.utils.js";
 import {
   assertUploadOwnership,
   prepareVariableData,
-} from "../designer/designer.service";
-import { renderProof } from "../print/proof.renderer";
-import { notify } from "../notifications/notifications.service";
-import type { ReviewProofInput, RevisionInput } from "./proofs.types";
+} from "../designer/designer.service.js";
+import { renderProof } from "../print/proof.renderer.js";
+import { notify } from "../notifications/notifications.service.js";
+import type { ReviewProofInput, RevisionInput } from "./proofs.types.js";
 
 // createRevision versions
 export async function createRevision(

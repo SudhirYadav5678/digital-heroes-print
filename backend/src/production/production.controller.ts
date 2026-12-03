@@ -1,6 +1,6 @@
-import { asyncHandler } from "../middleware/async-handler";
-import * as service from "./production.service";
-import { sendDownload } from "../middleware/download.response";
+import { asyncHandler } from "../middleware/async-handler.js";
+import * as service from "./production.service.js";
+import { sendDownload } from "../middleware/download.response.js";
 
 export const listJobs = asyncHandler(async (req, res) => {
   res.json(await service.listJobs(req.query));

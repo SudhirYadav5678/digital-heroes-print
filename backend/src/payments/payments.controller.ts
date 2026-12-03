@@ -1,5 +1,5 @@
-import { asyncHandler } from "../middleware/async-handler";
-import * as service from "./payments.service";
+import { asyncHandler } from "../middleware/async-handler.js";
+import * as service from "./payments.service.js";
 export const createCheckout = asyncHandler(async (req, res) => {
   res.json(await service.createCheckout(String(req.params.id), req.user!));
 });

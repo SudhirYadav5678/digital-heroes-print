@@ -1,6 +1,6 @@
-import type { SafeUser } from "../auth/auth.types";
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
+import type { SafeUser } from "../auth/auth.types.js";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
 
 // get an order by its ID, ensuring it exists and belongs to the requesting user (unless the user is an admin)  
 export async function ownedOrder(id: string, user: SafeUser) {

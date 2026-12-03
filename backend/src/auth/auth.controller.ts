@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
-import { env } from "../config/env";
-import type { AuthenticatedRequest } from "../middleware/auth.middleware";
-import * as authService from "./auth.service";
-import { getRolePermissions } from "./auth.types";
+import { env } from "../config/env.js";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
+import * as authService from "./auth.service.js";
+import { getRolePermissions } from "./auth.types.js";
 
 
 // session cookie helper

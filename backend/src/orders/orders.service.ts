@@ -1,15 +1,15 @@
-import type { CreateOrderInput } from "./orders.types";
+import type { CreateOrderInput } from "./orders.types.js";
 import { randomBytes } from "node:crypto";
 import Papa from "papaparse";
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import { prepareDesign } from "../designer/designer.service";
-import { renderProof } from "../print/proof.renderer";
-import { notify } from "../notifications/notifications.service";
-import { ownedOrder } from "./orders.access";
-import { orderDto } from "./orders.mapper";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { SafeUser } from "../auth/auth.types.js";
+import { prepareDesign } from "../designer/designer.service.js";
+import { renderProof } from "../print/proof.renderer.js";
+import { notify } from "../notifications/notifications.service.js";
+import { ownedOrder } from "./orders.access.js";
+import { orderDto } from "./orders.mapper.js";
 
 // create a new order for a user, preparing the design and configuration, generating a unique order number, rendering a proof preview, and notifying the user
 export async function createOrder(user: SafeUser, input: CreateOrderInput) {

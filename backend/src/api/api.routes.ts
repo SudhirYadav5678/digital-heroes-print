@@ -1,38 +1,38 @@
 import { Router, json } from "express";
 import cookieParser from "cookie-parser";
-import { authRouter } from "../auth/auth.routes";
-import { usersRouter } from "../users/users.routes";
-import { catalogRouter } from "../catalog/catalog.routes";
-import { catalogAdminRouter } from "../catalog/catalog.admin.routes";
-import { pricingRouter } from "../pricing/pricing.routes";
-import { designerRouter } from "../designer/designer.routes";
-import { uploadsRouter } from "../uploads/uploads.routes";
-import { designsRouter } from "../designs/designs.routes";
-import { ordersRouter } from "../orders/orders.routes";
-import { invoicesRouter } from "../invoices/invoices.routes";
+import { authRouter } from "../auth/auth.routes.js";
+import { usersRouter } from "../users/users.routes.js";
+import { catalogRouter } from "../catalog/catalog.routes.js";
+import { catalogAdminRouter } from "../catalog/catalog.admin.routes.js";
+import { pricingRouter } from "../pricing/pricing.routes.js";
+import { designerRouter } from "../designer/designer.routes.js";
+import { uploadsRouter } from "../uploads/uploads.routes.js";
+import { designsRouter } from "../designs/designs.routes.js";
+import { ordersRouter } from "../orders/orders.routes.js";
+import { invoicesRouter } from "../invoices/invoices.routes.js";
 import {
   customerProofsRouter,
   adminProofsRouter,
-} from "../proofs/proofs.routes";
+} from "../proofs/proofs.routes.js";
 import {
   paymentsRouter,
   adminPaymentsRouter,
-} from "../payments/payments.routes";
-import { productionRouter } from "../production/production.routes";
-import { reportsRouter } from "../reports/reports.routes";
+} from "../payments/payments.routes.js";
+import { productionRouter } from "../production/production.routes.js";
+import { reportsRouter } from "../reports/reports.routes.js";
 import {
   customerNotificationsRouter,
   adminNotificationsRouter,
-} from "../notifications/notifications.routes";
-import { templatesRouter } from "../templates/templates.routes";
+} from "../notifications/notifications.routes.js";
+import { templatesRouter } from "../templates/templates.routes.js";
 import {
   publicGalleryRouter,
   adminGalleryRouter,
-} from "../gallery/gallery.routes";
-import { systemRouter } from "../system/system.routes";
-import { notFound } from "../system/system.controller";
-import { rateLimit } from "../middleware/security";
-import { ensureRequestBody } from "../middleware/request.middleware";
+} from "../gallery/gallery.routes.js";
+import { systemRouter } from "../system/system.routes.js";
+import { notFound } from "../system/system.controller.js";
+import { rateLimit } from "../middleware/security.js";
+import { ensureRequestBody } from "../middleware/request.middleware.js";
 
 export const apiRouter = Router();
 const v1 = Router();

@@ -1,12 +1,12 @@
-import type { PrintFile } from "./print.types";
+import type { PrintFile } from "./print.types.js";
 import { PDFDocument } from "pdf-lib";
 import { Resvg } from "@resvg/resvg-js";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import { writePrivate } from "../storage/storage.service";
-import { safeName } from "../utils/file.utils";
-import { fontFiles } from "./fonts.utils";
-import { renderSvg } from "./svg.renderer";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { writePrivate } from "../storage/storage.service.js";
+import { safeName } from "../utils/file.utils.js";
+import { fontFiles } from "./fonts.utils.js";
+import { renderSvg } from "./svg.renderer.js";
 
 // image dpi and bleed are used to calculate the pixel dimensions of the output files, ensuring they do not exceed production limits
 export function pngWithDpi(png: Uint8Array, dpi: number) {

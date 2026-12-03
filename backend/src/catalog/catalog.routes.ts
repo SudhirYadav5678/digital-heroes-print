@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireRole } from "../middleware/auth.middleware";
-import * as catalogController from "./catalog.controller";
+import { requireRole } from "../middleware/auth.middleware.js";
+import * as catalogController from "./catalog.controller.js";
 
 export const catalogRouter = Router();
 

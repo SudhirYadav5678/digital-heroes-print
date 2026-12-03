@@ -1,5 +1,5 @@
 import { v2 as cloudinary } from "cloudinary";
-import { env } from "./env";
+import { env } from "./env.js";
 
 // This module is server-only. Credentials are never returned by the public configuration API.
 cloudinary.config({

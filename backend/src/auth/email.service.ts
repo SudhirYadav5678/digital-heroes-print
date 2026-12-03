@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
 
 export async function sendEmailOtp(email: string, otp: string) {
     if (

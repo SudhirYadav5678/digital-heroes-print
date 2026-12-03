@@ -1,8 +1,8 @@
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import { prepareDesign } from "../designer/designer.service";
-import type { SaveDesignInput } from "./designs.types";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { SafeUser } from "../auth/auth.types.js";
+import { prepareDesign } from "../designer/designer.service.js";
+import type { SaveDesignInput } from "./designs.types.js";
 
 // list all saved designs for a user, including their product information and parsed configuration and design state
 export async function listDesigns(user: SafeUser) {

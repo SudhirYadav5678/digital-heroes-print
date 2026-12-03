@@ -1,5 +1,5 @@
 import type { RequestHandler, Response } from "express";
-import type { AuthenticatedRequest } from "./auth.middleware";
+import type { AuthenticatedRequest } from "./auth.middleware.js";
 
 type Controller = (
   req: AuthenticatedRequest,

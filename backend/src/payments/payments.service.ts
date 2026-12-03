@@ -1,8 +1,8 @@
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import { notify } from "../notifications/notifications.service";
-import { paymentStore } from "./payment.repository";
-import { createUpiQr, createUpiUri, upiAmount, validUpiId } from "./upi.utils";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { notify } from "../notifications/notifications.service.js";
+import { paymentStore } from "./payment.repository.js";
+import { createUpiQr, createUpiUri, upiAmount, validUpiId } from "./upi.utils.js";
 import type {
   CheckoutResult,
   PaymentActor,
@@ -11,7 +11,7 @@ import type {
   PaymentStore,
   UpiSubmission,
   UpiReview,
-} from "./payments.types";
+} from "./payments.types.js";
 
 export interface PaymentDependencies {
   store: PaymentStore;

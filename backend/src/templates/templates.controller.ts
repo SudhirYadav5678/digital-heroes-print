@@ -1,5 +1,5 @@
-import { asyncHandler } from "../middleware/async-handler";
-import * as service from "./templates.service";
+import { asyncHandler } from "../middleware/async-handler.js";
+import * as service from "./templates.service.js";
 
 export const createTemplate = asyncHandler(async (req, res) => {
   res.status(201).json({ template: await service.createTemplate(req.body) });

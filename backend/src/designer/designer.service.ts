@@ -1,20 +1,20 @@
-import type { Configuration } from "../pricing/pricing.types";
-import { getOwnedCsv, storeInlineCsv } from "../uploads/uploads.service";
+import type { Configuration } from "../pricing/pricing.types.js";
+import { getOwnedCsv, storeInlineCsv } from "../uploads/uploads.service.js";
 import type { Product } from "@prisma/client";
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import { calculatePrice } from "../pricing/pricing.service";
-import { readStoredUpload } from "../storage/storage.service";
-import { ownedOrder } from "../orders/orders.access";
-import { renderProof } from "../print/proof.renderer";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { calculatePrice } from "../pricing/pricing.service.js";
+import { readStoredUpload } from "../storage/storage.service.js";
+import { ownedOrder } from "../orders/orders.access.js";
+import { renderProof } from "../print/proof.renderer.js";
 import {
   normalizeDesign,
   parseVariableCsv,
   validateFitting,
-} from "./design.utils";
-import type { Design, DesignInput } from "./designer.types";
-import type { SafeUser } from "../auth/auth.types";
+} from "./design.utils.js";
+import type { Design, DesignInput } from "./designer.types.js";
+import type { SafeUser } from "../auth/auth.types.js";
 
 // prepare a design for proofing or ordering, ensuring the product exists, the user owns any referenced uploads, and the artwork meets resolution requirements
 export async function assertUploadOwnership(design: Design, userId: string) {

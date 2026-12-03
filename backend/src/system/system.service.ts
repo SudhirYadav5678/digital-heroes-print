@@ -1,6 +1,6 @@
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
-import { validUpiId } from "../payments/upi.utils";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
+import { validUpiId } from "../payments/upi.utils.js";
 export function getPublicConfig() {
   return {
     demo: env.DEMO_MODE,

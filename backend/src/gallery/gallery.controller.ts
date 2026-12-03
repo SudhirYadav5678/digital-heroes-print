@@ -1,5 +1,5 @@
-import { asyncHandler } from "../middleware/async-handler";
-import * as service from "./gallery.service";
+import { asyncHandler } from "../middleware/async-handler.js";
+import * as service from "./gallery.service.js";
 
 export const getImage = asyncHandler(async (req, res) => {
   res.type("png").send(await service.getGalleryImage(String(req.params.id)));

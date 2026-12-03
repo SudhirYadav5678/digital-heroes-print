@@ -27,7 +27,7 @@ export type Design = {
   artworkUploadId?: string;
 };
 
-import type { Configuration } from "../pricing/pricing.types";
+import type { Configuration } from "../pricing/pricing.types.js";
 export interface DesignInput {
   productId: string;
   configuration: Configuration;

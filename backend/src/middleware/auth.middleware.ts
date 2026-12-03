@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
-import { toSafeUser, type SafeUser, type UserRole } from "../auth/auth.types";
-import { verifyAuthToken } from "../auth/auth.service";
-import { env } from "../config/env";
-import { prisma } from "../config/prisma";
+import { toSafeUser, type SafeUser, type UserRole } from "../auth/auth.types.js";
+import { verifyAuthToken } from "../auth/auth.service.js";
+import { env } from "../config/env.js";
+import { prisma } from "../config/prisma.js";
 
 export interface AuthenticatedRequest extends Request {
   user?: SafeUser | null;

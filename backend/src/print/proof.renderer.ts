@@ -1,7 +1,7 @@
 import { Resvg } from "@resvg/resvg-js";
-import { fontFiles } from "./fonts.utils";
-import { renderSvg } from "./svg.renderer";
-import type { Design } from "../designer/designer.types";
+import { fontFiles } from "./fonts.utils.js";
+import { renderSvg } from "./svg.renderer.js";
+import type { Design } from "../designer/designer.types.js";
 
 // render a proof image for a given design and configuration, optionally including variable data for a specific row
 export async function renderProof(

@@ -1,9 +1,9 @@
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import { readStoredUpload } from "../storage/storage.service";
-import { printFont } from "./fonts.utils";
-import { fitText } from "../designer/design.utils";
-import type { Design } from "../designer/designer.types";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { readStoredUpload } from "../storage/storage.service.js";
+import { printFont } from "./fonts.utils.js";
+import { fitText } from "../designer/design.utils.js";
+import type { Design } from "../designer/designer.types.js";
 
 
 const esc = (value: unknown) =>

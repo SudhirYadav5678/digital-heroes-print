@@ -1,8 +1,8 @@
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import type { SafeUser } from "../auth/auth.types";
-import { readStoredUpload } from "../storage/storage.service";
-import type { CreateGalleryInput } from "./gallery.types";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { SafeUser } from "../auth/auth.types.js";
+import { readStoredUpload } from "../storage/storage.service.js";
+import type { CreateGalleryInput } from "./gallery.types.js";
 
 
 // get a gallery image by its ID, ensuring it exists and is a PNG image

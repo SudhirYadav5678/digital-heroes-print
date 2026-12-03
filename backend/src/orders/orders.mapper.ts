@@ -1,4 +1,4 @@
-import type { OrderWithProofs } from "./orders.types";
+import type { OrderWithProofs } from "./orders.types.js";
 
 // convert a database order record into a safe DTO for API responses, optionally including admin-only fields like print files and Xero payload
 export function orderDto(order: OrderWithProofs, admin = false) {

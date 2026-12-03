@@ -1,10 +1,10 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
-import { uploadCloudinary, downloadCloudinary } from "./cloudinary.storage";
-import type { StoredAsset } from "./storage.types";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { uploadCloudinary, downloadCloudinary } from "./cloudinary.storage.js";
+import type { StoredAsset } from "./storage.types.js";
 
 
 

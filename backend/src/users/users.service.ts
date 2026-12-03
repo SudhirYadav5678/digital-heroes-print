@@ -1,6 +1,6 @@
-import { toSafeUser, type UserRole } from "../auth/auth.types";
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
+import { toSafeUser, type UserRole } from "../auth/auth.types.js";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
 
 export async function listAllUsers() {
     const users = await prisma.user.findMany({

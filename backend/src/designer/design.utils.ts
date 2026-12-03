@@ -1,11 +1,11 @@
-import type { Design, Element } from "./designer.types";
-import { printFont } from "../print/fonts.utils";
+import type { Design, Element } from "./designer.types.js";
+import { printFont } from "../print/fonts.utils.js";
 
 import { createCanvas } from "@napi-rs/canvas";
 
 import Papa from "papaparse";
 
-import { AppError } from "../middleware/error.middleware";
+import { AppError } from "../middleware/error.middleware.js";
 
 const colour = (s: any, fallback: string) =>
   typeof s === "string" && /^#[0-9a-f]{6}$/i.test(s) ? s : fallback;

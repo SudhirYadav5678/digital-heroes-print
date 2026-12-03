@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import type { PaymentStore } from "./payments.types";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import type { PaymentStore } from "./payments.types.js";
 
 export const paymentStore: PaymentStore = {
   readOrder: (id) => prisma.order.findUnique({ where: { id } }),

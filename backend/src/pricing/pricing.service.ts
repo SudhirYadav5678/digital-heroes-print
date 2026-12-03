@@ -1,8 +1,8 @@
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
-import { AppError } from "../middleware/error.middleware";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
+import { AppError } from "../middleware/error.middleware.js";
 
-import type { Configuration } from "./pricing.types";
+import type { Configuration } from "./pricing.types.js";
 
 export const money = (n: number) =>
   Math.round((n + Number.EPSILON) * 100) / 100;

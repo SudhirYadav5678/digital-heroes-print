@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireRole } from "../middleware/auth.middleware";
-import * as usersController from "./users.controller";
+import { requireRole } from "../middleware/auth.middleware.js";
+import * as usersController from "./users.controller.js";
 
 export const usersRouter = Router();
 

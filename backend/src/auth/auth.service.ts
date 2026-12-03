@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { env } from "../config/env";
-import { prisma } from "../config/prisma";
-import { AppError } from "../middleware/error.middleware";
-import { sendEmailOtp } from "./email.service";
+import { env } from "../config/env.js";
+import { prisma } from "../config/prisma.js";
+import { AppError } from "../middleware/error.middleware.js";
+import { sendEmailOtp } from "./email.service.js";
 import {
     generateOtp,
     hashOtp,
@@ -13,7 +13,7 @@ import {
     OTP_RESEND_INTERVAL_MS,
     OTP_SEND_WINDOW_MS,
     verifyOtpHash,
-} from "./otp.utils";
+} from "./otp.utils.js";
 import {
     getRolePermissions,
     toSafeUser,
@@ -22,7 +22,7 @@ import {
     type RegisterInput,
     type UpdateProfileInput,
     type UserRole,
-} from "./auth.types";
+} from "./auth.types.js";
 
 type OtpPurpose = "REGISTER" | "LOGIN";
 

@@ -1,8 +1,8 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import type { SafeUser } from "../auth/auth.types";
-import { ownedOrder } from "../orders/orders.access";
-import { safeName } from "../utils/file.utils";
-import type { Download } from "../utils/download.types";
+import type { SafeUser } from "../auth/auth.types.js";
+import { ownedOrder } from "../orders/orders.access.js";
+import { safeName } from "../utils/file.utils.js";
+import type { Download } from "../utils/download.types.js";
 
 // generate a PDF invoice for a given order, including pricing breakdown, configuration details, and customer information
 export async function invoicePdf(order: any) {

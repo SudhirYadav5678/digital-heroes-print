@@ -1,8 +1,8 @@
 import Papa from "papaparse";
-import { prisma } from "../config/prisma";
-import { env } from "../config/env";
-import { stages } from "../production/production.utils";
-import type { Download } from "../utils/download.types";
+import { prisma } from "../config/prisma.js";
+import { env } from "../config/env.js";
+import { stages } from "../production/production.utils.js";
+import type { Download } from "../utils/download.types.js";
 
 export async function getReports() {
   const orders = await prisma.order.findMany({
