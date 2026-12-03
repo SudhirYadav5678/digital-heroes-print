@@ -2,19 +2,13 @@
   "version": 2,
   "framework": null,
   "installCommand": "npm --prefix backend ci --include=dev && node backend/node_modules/prisma/build/index.js generate --schema backend/prisma/schema.prisma",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm --prefix backend run build",
   "outputDirectory": "backend/public",
   "functions": {
     "api/index.ts": {
       "maxDuration": 60,
       "memory": 2048,
-      "includeFiles": [
-        "backend/node_modules/.prisma/client/**",
-        "backend/node_modules/@resvg/**",
-        "backend/node_modules/@napi-rs/**",
-        "backend/node_modules/pdfjs-dist/**",
-        "backend/public/fonts/**"
-      ]
+      "includeFiles": "{backend/node_modules/.prisma/client/**,backend/node_modules/@resvg/**,backend/node_modules/@napi-rs/**,backend/node_modules/pdfjs-dist/**,backend/public/fonts/**}"
     }
   },
   "rewrites": [
@@ -22,5 +16,6 @@
       "source": "/api/:path*",
       "destination": "/api"
     }
-  ]
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
